@@ -7,7 +7,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BILLABLE = (
-    "hello-world",
     "core-workflow-a",
     "core-workflow-b",
     "ci-integration",
