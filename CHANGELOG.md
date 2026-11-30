@@ -7,6 +7,8 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Added
 
+- Auditable v2 release checklist separating source checks, per-skill behavioral
+  acceptance, marketplace intake, exact-SHA approval and publication evidence.
 - Contributor, support, security and agent guidance; ownership and issue/PR templates.
 - Shared development dependency pins and automated dependency-update configuration.
 
