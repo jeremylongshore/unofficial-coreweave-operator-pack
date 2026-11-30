@@ -49,7 +49,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
 - [line-length] Line 80 is 618 chars (recommended limit 500)
 
-## coreweave-cost-tuning
+## coreweave-cost-tuning (retired 2026-11-30; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
@@ -95,7 +95,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [reference-quality] references/cordon-rules.md is too thin (4 non-blank lines, 750 chars after frontmatter)
 - [reference-quality] references/row-remap-decision.md is too thin (4 non-blank lines, 646 chars after frontmatter)
 
-## coreweave-hello-world
+## coreweave-hello-world (retired 2026-11-30; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
@@ -113,7 +113,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
 
-## coreweave-local-dev-loop
+## coreweave-local-dev-loop (retired 2026-11-30; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration

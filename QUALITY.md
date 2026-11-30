@@ -4,6 +4,16 @@ Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWea
 
 **Review date:** 2026-11-06. **Scope:** 26 skills, their individual blueprints, three restricted reviewer agents, shared cost gates, eight new offline evidence reviewers and three existing diagnostic helpers.
 
+## Current portfolio — 2026-11-30
+
+The current inventory is 23 skills after retiring hello-world, local-dev-loop
+and cost-tuning as standalone entrypoints. Useful staging and smoke-test checks
+are part of inference preflight; capacity review is part of GPU cost review. See
+[the portfolio decision](docs/PORTFOLIO.md). The 11 executable eval packages are
+retained. The dated results below and `offline-results.json` describe the earlier
+26-skill snapshot; they are preserved as historical evidence. Current validation
+is recorded separately in `.cache/validation-receipt.json` and PR CI.
+
 ## Observed results
 
 | Check | Observed result | What it establishes |
@@ -27,9 +37,9 @@ Evidence helpers preserve missing/stale data, refuse mismatched scope and do not
 
 Diagnostic regressions cover RDMA resource defaulting and per-container separation, selected transport versus warnings, GPU-direct evidence, device-specific Xid/remap attribution, non-finite/malformed cost inputs, confirmed versus estimated savings, report escaping and preservation, and private CI credential cleanup after a mocked failure. Terraform review allows a computed VPC ID only when it resolves to the reviewed same-plan root resource; unknown settings remain blocked.
 
-## Coverage that remains open
+## Current coverage that remains open
 
-The 15 guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 26 blueprints retain proposed acceptance criteria that exceed the observed offline coverage.
+The 12 retained guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 23 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
 
 No live CoreWeave account, GPU workload, model upload, capacity reservation, billing invoice, recovery or real deployment was exercised. No paid model evaluation, trigger-quality measurement, baseline value comparison, model variance result, production certification, endorsement or partnership is claimed. Plugin agents were checked statically; their skill preloads and tool restrictions still need runtime verification in the deployment environment.
 

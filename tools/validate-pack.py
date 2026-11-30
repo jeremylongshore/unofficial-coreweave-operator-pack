@@ -42,6 +42,19 @@ FLAGSHIPS = {
     "gpu-node-forensics": "triage.py",
     "gpu-cost-leak-hunter": "rank-and-report.py",
 }
+EXPECTED_SKILL_COUNT = 23
+RETIRED_SKILLS = {"coreweave-hello-world", "coreweave-local-dev-loop", "coreweave-cost-tuning"}
+
+
+def inventory_errors(skills):
+    """Keep the reviewed inventory and retired entrypoints explicit."""
+    errors = []
+    if len(skills) != EXPECTED_SKILL_COUNT:
+        errors.append("Expected exactly 23 maintained skills; review docs/PORTFOLIO.md before changing this contract.")
+    for skill in skills:
+        if skill.parent.name in RETIRED_SKILLS:
+            errors.append(skill.parent.name + ": retired entrypoint; use the destination in docs/PORTFOLIO.md.")
+    return errors
 
 
 def command(args, **kwargs):
@@ -121,8 +134,7 @@ def main():
     sys.modules[spec.name] = canonical
     spec.loader.exec_module(canonical)
     skills = sorted((PACK / "skills").glob("*/SKILL.md"))
-    if len(skills) != 26:
-        errors.append("Expected exactly 26 maintained skills; review inventory before changing this contract.")
+    errors.extend(inventory_errors(skills))
     for skill in skills:
         result = canonical.validate_skill(skill, tier=canonical.TIER_MARKETPLACE)
         fm, body = canonical.parse_frontmatter(skill.read_text())

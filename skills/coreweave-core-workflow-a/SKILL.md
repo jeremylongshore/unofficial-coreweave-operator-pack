@@ -1,6 +1,6 @@
 ---
 name: coreweave-core-workflow-a
-description: 'Review a CoreWeave self-managed inference release, readiness and GPU scheduling. Use when deploying a model on CKS, checking KServe prerequisites, or diagnosing an inference rollout. Trigger with coreweave inference service, coreweave model serving, or coreweave kserve.'
+description: 'Review a CoreWeave self-managed inference release, readiness and GPU scheduling. Use when reviewing container images and staging manifests, deploying a model on CKS, checking KServe prerequisites, or diagnosing an inference rollout. Trigger with coreweave inference service, coreweave model serving, coreweave kserve, or coreweave container preflight.'
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(python3:*), Grep
 version: 1.15.0
 license: MIT
