@@ -29,7 +29,7 @@ read-only [workload-health skill](../skills/coreweave-workload-health/SKILL.md)
 continues to review existing evidence without launching a Job. No replacement
 hello-world entrypoint or forwarding skill is shipped.
 
-The current inventory is 25 skills and 11 eval packages. The existing eval
+That decision left 25 skills and 11 eval packages. The existing eval
 packages and all account, cost and secret boundaries remain required. The gate
 also refuses reintroducing the retired entrypoint at the same inventory count.
 The dated 26-skill receipt remains historical evidence; it is not rewritten to
@@ -45,3 +45,29 @@ cases. A first-deploy tutorial alone does not warrant restoring the slot.
 The remaining skills still require individual value and acceptance review. This
 decision neither approves the other tutorial-shaped guides nor closes their
 issues by association.
+
+## 2026-11-30: consolidate staging and cost preflight
+
+The maintained inventory is now 23 skills and 11 eval packages. Two supporting
+guides overlapped existing operator outcomes; neither justified a separate
+entrypoint or acceptance track. This implements the owner's direction to favor
+useful GPU operations over a tutorial-slot taxonomy.
+
+| Retired entrypoint | Preserved material and destination | Reason / issue |
+| --- | --- | --- |
+| `coreweave-local-dev-loop` | [Inference preflight: local-to-staging review](../skills/coreweave-core-workflow-a/references/operator-notes.md#local-to-staging-evidence-review) | Image/overlay review duplicates inference release preparation. Its read-only classification contradicted its apply example, and it lacked the shared cost gate. [#16](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/16) |
+| `coreweave-cost-tuning` | [GPU cost review: capacity, contracts and experiments](../skills/coreweave-gpu-cost-leak-hunter/references/capacity-review.md) | Contract and right-sizing review belongs with supplied cost findings. The guide promised a cost-review script it did not ship. [#27](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/27) |
+
+The staging material now sits inside the existing cost-gated inference workflow.
+Cost review remains read-only; its shipped ranker accepts the existing finding
+schema and does not authorize benchmarks, scaling or commitments. The cost-plan
+agent preloads the retained cost operator and provisioning reviewer; its tools
+are unchanged. The cost eval's obsolete sibling comparison is removed, while all
+criteria and cases remain. No automatic alias, forwarding skill or new generic
+helper replaces either guide.
+
+Close #16 and #27 as consolidated/retired after their merged PR and required
+checks are verified. This does not complete their old implementation acceptance
+by assertion. Reopen only for a concrete missing operator outcome, distinct
+inputs/outputs and negative acceptance that the maintained destinations cannot
+cover. All other skill acceptance issues remain independent.

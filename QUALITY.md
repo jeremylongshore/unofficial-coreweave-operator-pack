@@ -6,8 +6,9 @@ Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWea
 
 ## Current portfolio — 2026-11-30
 
-The current inventory is 25 skills after retiring the standalone hello-world
-entrypoint. Its useful smoke-test checks moved into inference preflight; see
+The current inventory is 23 skills after retiring hello-world, local-dev-loop
+and cost-tuning as standalone entrypoints. Useful staging and smoke-test checks
+are part of inference preflight; capacity review is part of GPU cost review. See
 [the portfolio decision](docs/PORTFOLIO.md). The 11 executable eval packages are
 retained. The dated results below and `offline-results.json` describe the earlier
 26-skill snapshot; they are preserved as historical evidence. Current validation
@@ -38,7 +39,7 @@ Diagnostic regressions cover RDMA resource defaulting and per-container separati
 
 ## Current coverage that remains open
 
-The 14 retained guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 25 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
+The 12 retained guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 23 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
 
 No live CoreWeave account, GPU workload, model upload, capacity reservation, billing invoice, recovery or real deployment was exercised. No paid model evaluation, trigger-quality measurement, baseline value comparison, model variance result, production certification, endorsement or partnership is claimed. Plugin agents were checked statically; their skill preloads and tool restrictions still need runtime verification in the deployment environment.
 

@@ -12,6 +12,10 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Removed
 
+- Consolidated local-dev-loop into inference preflight and cost-tuning into the
+  GPU usage/cost operator. Preserved useful review material, corrected agent
+  dependencies, and retained all 11 eval packages. Current inventory: 23 skills.
+
 - Retired the standalone `coreweave-hello-world` tutorial slot. Preserved its
   bounded GPU smoke-test review in the inference reference; 25 skills remain.
   The pack gate rejects reintroducing that retired entrypoint.
