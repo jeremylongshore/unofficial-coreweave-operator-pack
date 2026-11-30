@@ -114,6 +114,7 @@ Terraform plan is used as an offline test.
 - [Contributing and local checks](CONTRIBUTING.md), [support](SUPPORT.md),
   [security reporting](SECURITY.md), [code of conduct](CODE_OF_CONDUCT.md) and [changelog](CHANGELOG.md)
 - [Quality and limitations](QUALITY.md) and [local validation receipt](offline-results.json)
+- [Release checklist and definition of done](docs/RELEASE-CHECKLIST.md)
 - [Pack blueprint and per-skill designs](docs/BLUEPRINT.md)
 - [Retired scaffold inventory and reasons](docs/SCAFFOLD-DISPOSITION.md)
 - [Requirements](docs/PRD.md), [architecture decisions](docs/ADR.md), [review brief](docs/ONE-PAGER.md)
