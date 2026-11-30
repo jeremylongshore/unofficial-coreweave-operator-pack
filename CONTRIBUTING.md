@@ -23,11 +23,13 @@ python -m pytest -q tests
 python tools/validate-pack.py --report .cache/validation-receipt.json
 ```
 
-Run these before pushing. The pack gate checks all 26 skills, agent preloads,
+Run these before pushing. The pack gate checks all 25 skills, agent preloads,
 local references, shared cost-gate copies, 11 eval packages, deterministic
 fixtures and secrets. It does not run paid model evaluations. Read the receipt
-for warnings and coverage limits. Do not replace the dated `offline-results.json`
-with a new receipt without reviewing and updating its accompanying evidence claims.
+for warnings and coverage limits. Inventory changes need an operator-value
+decision in [the portfolio record](docs/PORTFOLIO.md). Do not replace the dated
+`offline-results.json` with a new receipt without reviewing and updating its
+accompanying evidence claims.
 
 ## Changes and review
 
