@@ -6,6 +6,29 @@ Do not resolve model licensing or authentication errors by embedding a model tok
 
 Pod Running does not prove readiness or inference quality. Preserve the failure and rollback to the prior artifact when acceptance fails.
 
+## Local-to-staging evidence review
+
+This preflight also owns the useful checks from the retired
+`coreweave-local-dev-loop` guide. Review the build owner's Dockerfile, dependency
+lock, image scan and registry digest. Verify credentials, model tokens,
+kubeconfigs and datasets were excluded from the build context by a reviewed
+`.dockerignore`. A local build does not justify deploying a moving tag.
+
+Render the reviewed staging overlay from its pinned base, then inspect its
+namespace, image digest, secret references, resource bounds, volume mounts,
+service exposure and observed node-pool labels. A denied or broken cluster
+connection stops the review; never fall back to a default context or identity.
+Server dry-run is an account call and validates admission, not image pulls,
+capacity or model quality. For a separately authorized diff, exit 1 means
+changes to review; an exit greater than 1 is an error.
+
+Any staging apply must use the parent skill's [mandatory cost gate](cost-gate.md)
+and trusted-channel approval for the exact manifest, environment and budget.
+Retain the prior manifest/image and the agreed recovery owner. Observe readiness
+and aggregate workload acceptance separately; a failed acceptance check requires
+the reviewed recovery path. This reference does not widen the skill's tool
+permissions or authorize commands during offline review.
+
 ## Optional bounded GPU runtime check
 
 When a reviewed inference change specifically needs a GPU runtime check, inspect

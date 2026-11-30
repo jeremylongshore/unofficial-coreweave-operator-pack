@@ -3,7 +3,7 @@
 [![CI](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**25 skills for GPU operations, evidence review and bounded provisioning workflows.**
+**23 skills for GPU operations, evidence review and bounded provisioning workflows.**
 Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWeave, Inc.
 The stable pack name is `coreweave-pack`. This community implementation is MIT licensed.
 
@@ -48,7 +48,6 @@ was used to validate this pack.
 | [coreweave-common-errors](skills/coreweave-common-errors/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-core-workflow-a](skills/coreweave-core-workflow-a/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-core-workflow-b](skills/coreweave-core-workflow-b/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
-| [coreweave-cost-tuning](skills/coreweave-cost-tuning/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-data-handling](skills/coreweave-data-handling/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-debug-bundle](skills/coreweave-debug-bundle/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-deploy-integration](skills/coreweave-deploy-integration/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
@@ -58,7 +57,6 @@ was used to validate this pack.
 | [coreweave-gpu-node-forensics](skills/coreweave-gpu-node-forensics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-incident-runbook](skills/coreweave-incident-runbook/SKILL.md) | Read-only review | Fixture reviewer |
 | [coreweave-install-auth](skills/coreweave-install-auth/SKILL.md) | Read-only review | Static guide checks |
-| [coreweave-local-dev-loop](skills/coreweave-local-dev-loop/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-multi-env-setup](skills/coreweave-multi-env-setup/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-observability](skills/coreweave-observability/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-performance-tuning](skills/coreweave-performance-tuning/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
@@ -68,8 +66,9 @@ was used to validate this pack.
 | [coreweave-upgrade-migration](skills/coreweave-upgrade-migration/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-workload-health](skills/coreweave-workload-health/SKILL.md) | Read-only review | Fixture reviewer |
 
-The standalone hello-world slot was retired; its bounded GPU smoke-test checks
-now live in the inference preflight reference. See the [portfolio decision](docs/PORTFOLIO.md).
+The hello-world and local-dev tutorial slots are folded into inference preflight
+references. Cost-tuning guidance is part of GPU usage/cost review. See the
+[portfolio decisions and migration destinations](docs/PORTFOLIO.md).
 
 The public CI title remains **UNOFFICIAL CI INTEGRATION FOR COREWEAVE**; its stable
 identifier is `coreweave-ci-integration`. The five deeper workflows are selected by
