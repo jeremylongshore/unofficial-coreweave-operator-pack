@@ -10,6 +10,12 @@ and plugin display versions are separate; this log does not declare an npm relea
 - Contributor, support, security and agent guidance; ownership and issue/PR templates.
 - Shared development dependency pins and automated dependency-update configuration.
 
+### Removed
+
+- Retired the standalone `coreweave-hello-world` tutorial slot. Preserved its
+  bounded GPU smoke-test review in the inference reference; 25 skills remain.
+  The pack gate rejects reintroducing that retired entrypoint.
+
 ### Changed
 
 - CI action pins and time limits, documented local setup, and working-tree secret scanning.

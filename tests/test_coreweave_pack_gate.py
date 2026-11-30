@@ -12,6 +12,23 @@ gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
 
+@pytest.mark.parametrize("count", [24, 26])
+def test_unreviewed_inventory_change_is_rejected(tmp_path, count):
+    skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(count)]
+    assert any("Expected exactly 25" in error for error in gate.inventory_errors(skills))
+
+
+def test_retired_tutorial_cannot_replace_an_operator_at_the_same_count(tmp_path):
+    skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(24)]
+    skills.append(tmp_path / "coreweave-hello-world" / "SKILL.md")
+    assert any("retired entrypoint" in error for error in gate.inventory_errors(skills))
+
+
+def test_reviewed_inventory_passes(tmp_path):
+    skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(25)]
+    assert gate.inventory_errors(skills) == []
+
+
 def test_installed_reference_must_exist(tmp_path):
     (tmp_path / "SKILL.md").write_text("[procedure](references/missing.md)")
     assert gate.links(tmp_path) == ["SKILL.md: references/missing.md"]
