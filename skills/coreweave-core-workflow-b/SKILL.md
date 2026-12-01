@@ -60,6 +60,11 @@ Default to offline inspection; server dry-run and Terraform plan are account cal
 
 5. Use bounded logs and the fabric diagnostic skill for observed transport. Never relabel stateful distributed training as interruptible merely to clear a maintenance block; agree the checkpoint-aware interruption policy.
 
+Use [promotion and environment boundaries](references/promotion-boundaries.md)
+when moving a training revision between environments. Keep target identities,
+cost approvals, exact artifacts and checkpoint-restoration evidence separate;
+a prior revision's pass does not establish this launch's acceptance.
+
 ## Examples
 
 Set `CW_CONTEXT` and `CW_NAMESPACE` from the approved access request. Set each referenced resource variable to the exact owner-selected resource, not a wildcard or the first matching Pod.
@@ -92,6 +97,7 @@ These are operator examples, not commands run by this package’s offline tests.
 ## Resources
 
 - [Operator details and evidence boundaries](references/operator-notes.md)
+- [Promotion, environment and checkpoint boundaries](references/promotion-boundaries.md)
 - [Primary reference 1](https://docs.coreweave.com/products/cks/clusters/scheduling/workload-scheduling)
 - [Primary reference 2](https://docs.coreweave.com/products/storage/distributed-file-storage/create-volumes)
 - [Primary reference 3](https://github.com/coreweave/nccl-tests)
