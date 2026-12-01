@@ -7,6 +7,10 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Added
 
+- Offline GPU telemetry coverage reviewer with native range responses, paired
+  source timestamps, collector state, unit/identity boundaries, fixtures and eval
+  spec. Current inventory remains 16 skills with 12 eval packages.
+
 - Offline Pod/container failure triage inside the incident operator, with scoped
   native evidence, host/CUDA memory distinctions and negative fixture/eval cases.
 
@@ -23,7 +27,7 @@ and plugin display versions are separate; this log does not declare an npm relea
 - Consolidated production-checklist, deploy-integration and multi-env-setup into
   inference/training promotion preflight. Retained cost gates and requirement
   traces; removed two duplicate cost-helper/policy copies with the retired guides.
-  Current inventory: 16 skills and 11 eval packages.
+  Inventory at that step: 16 skills and 11 eval packages.
 
 - Consolidated common-errors and debug-bundle into incident triage and support
   evidence, preserving CW-S07/CW-S08 requirements and explicit acceptance limits.

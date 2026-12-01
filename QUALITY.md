@@ -15,8 +15,10 @@ collection guidance is retained in inference preflight; no adapter is implemente
 or tested by that reference. Identity/credential review
 now belongs to the retained RBAC operator, with a new offline helper and fixtures. Useful staging and smoke-test checks
 are part of inference preflight; capacity review is part of GPU cost review. See
-[the portfolio decision](docs/PORTFOLIO.md). The 11 executable eval packages are
-retained. The dated results below and `offline-results.json` describe the earlier
+[the portfolio decision](docs/PORTFOLIO.md). All 11 original eval packages are retained, with a twelfth added for
+observability telemetry review. The original helpers/specs remain unchanged.
+The new reviewer checks supplied query coverage; it does not establish hardware
+health, deeper measurement-cache freshness or alert delivery. The dated results below and `offline-results.json` describe the earlier
 26-skill snapshot; they are preserved as historical evidence. Current validation
 is recorded separately in `.cache/validation-receipt.json` and PR CI.
 
@@ -45,7 +47,7 @@ Diagnostic regressions cover RDMA resource defaulting and per-container separati
 
 ## Current coverage that remains open
 
-The 5 retained guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 16 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
+The 4 retained guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 16 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
 
 No live CoreWeave account, GPU workload, model upload, capacity reservation, billing invoice, recovery or real deployment was exercised. No paid model evaluation, trigger-quality measurement, baseline value comparison, model variance result, production certification, endorsement or partnership is claimed. Plugin agents were checked statically; their skill preloads and tool restrictions still need runtime verification in the deployment environment.
 
