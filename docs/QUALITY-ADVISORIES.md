@@ -108,7 +108,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
 - [line-length] Line 72 is 557 chars (recommended limit 500)
 
-## coreweave-install-auth
+## coreweave-install-auth (retired 2026-12-01; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration

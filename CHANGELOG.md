@@ -7,6 +7,9 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Added
 
+- Offline identity/credential review in the RBAC operator, with scoped supplied
+  authentication/access decisions, negative fixtures and eval cases.
+
 - Auditable v2 release checklist separating source checks, per-skill behavioral
   acceptance, marketplace intake, exact-SHA approval and publication evidence.
 - Contributor, support, security and agent guidance; ownership and issue/PR templates.
@@ -14,12 +17,15 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Removed
 
+- Consolidated the standalone install/auth guide into the RBAC access-boundary
+  operator. Current inventory: 22 skills and 11 eval packages.
+
 - Consolidated local-dev-loop into inference preflight and cost-tuning into the
   GPU usage/cost operator. Preserved useful review material, corrected agent
-  dependencies, and retained all 11 eval packages. Current inventory: 23 skills.
+  dependencies, and retained all 11 eval packages. Inventory at that step: 23 skills.
 
 - Retired the standalone `coreweave-hello-world` tutorial slot. Preserved its
-  bounded GPU smoke-test review in the inference reference; 25 skills remain.
+  bounded GPU smoke-test review in the inference reference; 25 skills remained at that step.
   The pack gate rejects reintroducing that retired entrypoint.
 
 ### Changed

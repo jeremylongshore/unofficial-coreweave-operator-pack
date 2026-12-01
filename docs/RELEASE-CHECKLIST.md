@@ -24,7 +24,7 @@ unrelated work, compare local/remote state, and preserve dirty trees, stashes an
 unfinished branches. Resolve release-relevant approved PRs and security fixes
 before presenting a candidate. Unknown remote state is inconclusive.
 
-The current source snapshot has 23 skills and 11 eval packages, after three
+The current source snapshot has 22 skills and 11 eval packages, after four
 documented consolidations. This count is not approval of every retained slot or
 the final v2 portfolio. Reconcile the older eight-operator proposal and the
 later five-upgrade/three-gap scope with the owner before declaring scope locked.
@@ -123,8 +123,8 @@ security inventory blocks a release verdict.
 The original task also names a **TRACKER.csv row**. It exists in the marketplace
 at [plugins/saas-packs/TRACKER.csv](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/a684735e965e1b6d202e632677c094244ecb0617/plugins/saas-packs/TRACKER.csv).
 That inspected snapshot names the legacy `coreweave-skill-md-pack`, marks its
-npm status reserved and its marketplace status not added. Its coincidental
-23-skill count is not a current release receipt. Reconcile the row's package,
+npm status reserved and its marketplace status not added. Its recorded
+23-skill count is stale relative to the current source and is not a release receipt. Reconcile the row's package,
 source, epic and distribution state during the reviewed marketplace intake;
 do not create a competing tracker here or infer acceptance from the old row.
 

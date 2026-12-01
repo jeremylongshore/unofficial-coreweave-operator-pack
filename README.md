@@ -3,7 +3,7 @@
 [![CI](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**23 skills for GPU operations, evidence review and bounded provisioning workflows.**
+**22 skills for GPU operations, evidence review and bounded provisioning workflows.**
 Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWeave, Inc.
 The stable pack name is `coreweave-pack`. This community implementation is MIT licensed.
 
@@ -20,8 +20,9 @@ A healthy-looking Pod is not proof of GPU activity; usage is not an invoice; an 
 code alone does not authorize hardware recovery. Missing evidence remains unknown.
 
 The three original diagnostic helpers remain available for raw logs and cost rows.
-Eight additional reviewers cover inference, DDP training, RBAC, CI, incidents,
-Terraform plans, CAIOS transfers and workload/GPU health. Three read-only plugin
+Eight reviewed workflows cover inference, DDP training, access, CI, incidents,
+Terraform plans, CAIOS transfers and workload/GPU health. Access has separate
+identity/credential and role/binding helpers: nine offline reviewer commands in total. Three read-only plugin
 agents preload the relevant skills to review supplied findings; their execution
 permissions remain restricted. Direct skill use works without agent orchestration.
 
@@ -51,12 +52,11 @@ was used to validate this pack.
 | [coreweave-data-handling](skills/coreweave-data-handling/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-debug-bundle](skills/coreweave-debug-bundle/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-deploy-integration](skills/coreweave-deploy-integration/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
-| [coreweave-enterprise-rbac](skills/coreweave-enterprise-rbac/SKILL.md) | Read-only review | Fixture reviewer |
+| [coreweave-enterprise-rbac](skills/coreweave-enterprise-rbac/SKILL.md) | Read-only review | Identity and role/binding fixture reviewers |
 | [coreweave-fabric-diagnostics](skills/coreweave-fabric-diagnostics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-cost-leak-hunter](skills/coreweave-gpu-cost-leak-hunter/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-node-forensics](skills/coreweave-gpu-node-forensics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-incident-runbook](skills/coreweave-incident-runbook/SKILL.md) | Read-only review | Fixture reviewer |
-| [coreweave-install-auth](skills/coreweave-install-auth/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-multi-env-setup](skills/coreweave-multi-env-setup/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-observability](skills/coreweave-observability/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-performance-tuning](skills/coreweave-performance-tuning/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
@@ -67,7 +67,9 @@ was used to validate this pack.
 | [coreweave-workload-health](skills/coreweave-workload-health/SKILL.md) | Read-only review | Fixture reviewer |
 
 The hello-world and local-dev tutorial slots are folded into inference preflight
-references. Cost-tuning guidance is part of GPU usage/cost review. See the
+references. Cost-tuning guidance is part of GPU usage/cost review. Installation/authentication
+guidance is part of the RBAC access-boundary operator, with offline credential and
+authorization evidence checks. See the
 [portfolio decisions and migration destinations](docs/PORTFOLIO.md).
 
 The public CI title remains **UNOFFICIAL CI INTEGRATION FOR COREWEAVE**; its stable

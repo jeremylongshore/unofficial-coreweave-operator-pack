@@ -19,9 +19,9 @@
 
 ## Objective and evidence boundary
 
-OBJ-CW-1: deliver original, useful Day-2 diagnostics and safe operator workflows, with a reviewable explanation of each skill's value and limits. The original scope was 23 existing plus three new skills. The current inventory is 23 after the [2026-11-30 consolidation decisions](PORTFOLIO.md). The 24 database stubs are not 24 additional product capabilities.
+OBJ-CW-1: deliver original, useful Day-2 diagnostics and safe operator workflows, with a reviewable explanation of each skill's value and limits. The original scope was 23 existing plus three new skills. The current inventory is 22 after the [operator consolidation decisions](PORTFOLIO.md). The 24 database stubs are not 24 additional product capabilities.
 
-Existing in this repository: 23 skill guides, three original diagnostic helpers, eight added offline reviewers, shared cost gates, three restricted agent definitions and per-skill blueprints. In development: PR validation and review. Proposed/unverified: runtime agent composition, live platform compatibility and acceptance criteria beyond the retained offline evidence. No live CoreWeave account validation, paid model evaluation, measured savings, certification, endorsement or partnership is established by this work.
+Existing in this repository: 22 skill guides, three original diagnostic helpers, nine offline reviewer commands across eight workflows, shared cost gates, three restricted agent definitions and per-skill blueprints. In development: PR validation and review. Proposed/unverified: runtime agent composition, live platform compatibility and acceptance criteria beyond the retained offline evidence. No live CoreWeave account validation, paid model evaluation, measured savings, certification, endorsement or partnership is established by this work.
 
 Each skill receives its own integrated blueprint under `skills/<name>/docs/BLUEPRINT.md`, covering requirements, architecture decision, controls, risks, acceptance and evidence. This is the smallest useful Blueprint Docs selection for one skill, not 22 empty workbooks. Existing PRD/ARD records will be reconciled explicitly; pack submission documents `docs/PRD.md`, `docs/ADR.md` and `docs/ONE-PAGER.md` will summarize and link the authoritative designs rather than duplicate their requirements.
 
@@ -118,11 +118,11 @@ REL-CW-1: close a skill issue only with its accepted implementation/design decis
 
 ## Skill inventory and traceability
 
-Each entry below has a distinct objective, input/output contract, failure criteria and proposed test IDs. The GitHub child issue supplies live execution status; these files are design records, not a parallel task tracker.
+Each retained entry below has a distinct objective, input/output contract, failure criteria and proposed test IDs. The GitHub child issue supplies live execution status; these files are design records, not a parallel task tracker.
 
 | ID | Skill blueprint | Issue | Maximum workflow effect |
 | --- | --- | --- | --- |
-| CW-S01 | [coreweave-install-auth](../skills/coreweave-install-auth/docs/BLUEPRINT.md) | [#14](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/14) | read-only |
+| CW-S01 | Consolidated; [identity review in the RBAC operator](../skills/coreweave-enterprise-rbac/references/identity-evidence.md#migrated-cw-s01-trace) | [#14](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/14) | no standalone workflow |
 | CW-S02 | Retired; [smoke-test checks in inference preflight](../skills/coreweave-core-workflow-a/references/operator-notes.md#optional-bounded-gpu-runtime-check) | [#15](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/15) | no standalone workflow |
 | CW-S03 | Retired; [local-to-staging review in inference preflight](../skills/coreweave-core-workflow-a/references/operator-notes.md#local-to-staging-evidence-review) | [#16](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/16) | no standalone workflow |
 | CW-S04 | [coreweave-sdk-patterns](../skills/coreweave-sdk-patterns/docs/BLUEPRINT.md) | [#17](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/17) | read-only |
