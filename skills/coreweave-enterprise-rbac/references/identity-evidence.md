@@ -48,7 +48,7 @@ limits an advisory permission request; the helper does not grant or exercise it.
   and stale results remain unconfirmed; they do not become an allowed read.
 - The helper inspects credential structure without invoking plugins or opening
   file references. `exec`, legacy `auth-provider`, credential/trust paths,
-  unredacted credentials, TLS bypass and proxy configuration are refused or
+  impersonation, unredacted credentials, TLS bypass/name overrides and proxy configuration are refused or
   referred for separate review. It does not load client libraries or merge other
   kubeconfig files. Custom CA metadata is a trust-path question, not an instruction
   to remove a certificate setting automatically.
@@ -59,6 +59,9 @@ limits an advisory permission request; the helper does not grant or exercise it.
   permits only a qualified observation about that supplied decision. Evaluation
   errors, malformed booleans or contradictory allowed/denied flags do not pass.
   No model interpretation of an error message supplies the missing proof.
+  An allowed decision paired with a 403 remains a conflict; other failed or
+  redirected requests also need explanation. Do not treat an access-review
+  result as proof that a separate request succeeded.
 - For a supported read not allowed by that decision, the report points to
   `/requested_permission`, says namespace-only and sets `apply: false`. Ask the
   appropriate owner to review that action; never request edit/admin as a shortcut.
@@ -87,6 +90,9 @@ instructions and scripts do not copy CoreWeave's proprietary skills.
   and namespace defaults must be explicit.
 - [Kubernetes credential plugins](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#client-go-credential-plugins):
   `user.exec` is executable configuration, not a passive identity assertion.
+- [Kubeconfig field reference](https://kubernetes.io/docs/reference/config-api/kubeconfig.v1/):
+  impersonation and TLS certificate-name settings can alter the identity/trust
+  boundary even when the context label remains unchanged.
 - [Kubernetes access checks](https://kubernetes.io/docs/reference/access-authn-authz/authorization/#checking-api-access):
   `auth can-i` uses SelfSubjectAccessReview. An impersonation error or a failed
   review request is not the requested subject's access decision.

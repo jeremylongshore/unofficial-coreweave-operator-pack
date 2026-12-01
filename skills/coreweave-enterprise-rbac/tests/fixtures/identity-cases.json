@@ -3506,5 +3506,986 @@
     },
     "expected_status": "reviewed",
     "expected_codes": []
+  },
+  {
+    "id": "identity-impersonation",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED",
+              "as": "SECRET_CANARY"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": true,
+            "denied": false
+          }
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "impersonation-config"
+    ]
+  },
+  {
+    "id": "identity-tls-name",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid",
+              "tls-server-name": "SECRET_CANARY.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": true,
+            "denied": false
+          }
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "tls-name-review"
+    ]
+  },
+  {
+    "id": "identity-allowed-but-forbidden",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": true,
+            "denied": false
+          }
+        }
+      },
+      "http_status": 403
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "authorization-response-conflict"
+    ]
+  },
+  {
+    "id": "identity-request-error",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": true,
+            "denied": false
+          }
+        }
+      },
+      "http_status": 500
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "request-outcome"
+    ]
+  },
+  {
+    "id": "identity-redirect",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": true,
+            "denied": false
+          }
+        }
+      },
+      "http_status": 302
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "request-outcome"
+    ]
+  },
+  {
+    "id": "identity-denied-403",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": false,
+            "denied": true
+          }
+        }
+      },
+      "http_status": 403
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "authorization-denied"
+    ]
+  },
+  {
+    "id": "identity-missing-auth-state",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": true,
+            "denied": false
+          }
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "authentication-unverified"
+    ]
+  },
+  {
+    "id": "identity-missing-review",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record"
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "authorization-result-missing"
+    ]
+  },
+  {
+    "id": "identity-missing-decision",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          }
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "authorization-result-missing"
+    ]
+  },
+  {
+    "id": "identity-empty-decision",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "test",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "test",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "test",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {}
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "authorization-result-missing"
+    ]
+  },
+  {
+    "id": "identity-default-namespace",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "default",
+      "expected_namespace": "default",
+      "organization": "fixture-org",
+      "expected_organization": "fixture-org",
+      "expected_server": "https://cks.fixture.invalid",
+      "expected_subject": "fixture-operator",
+      "credential_ref": "fixture-credential-record",
+      "credential_expires_at": "2026-11-06T00:00:00Z",
+      "credential_revoked": false,
+      "snapshot_complete": true,
+      "kubeconfig": {
+        "apiVersion": "v1",
+        "kind": "Config",
+        "current-context": "fixture",
+        "contexts": [
+          {
+            "name": "fixture",
+            "context": {
+              "cluster": "fixture-cluster",
+              "namespace": "",
+              "user": "fixture-user"
+            }
+          }
+        ],
+        "clusters": [
+          {
+            "name": "fixture-cluster",
+            "cluster": {
+              "server": "https://cks.fixture.invalid"
+            }
+          }
+        ],
+        "users": [
+          {
+            "name": "fixture-user",
+            "user": {
+              "token": "REDACTED"
+            }
+          }
+        ]
+      },
+      "authentication": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "state": "authenticated"
+      },
+      "requested_permission": {
+        "namespace": "default",
+        "verb": "get",
+        "group": "",
+        "resource": "pods"
+      },
+      "authorization": {
+        "captured_at": "2026-11-05T12:00:00Z",
+        "context": "fixture",
+        "server": "https://cks.fixture.invalid",
+        "subject": "fixture-operator",
+        "credential_ref": "fixture-credential-record",
+        "review": {
+          "apiVersion": "authorization.k8s.io/v1",
+          "kind": "SelfSubjectAccessReview",
+          "spec": {
+            "resourceAttributes": {
+              "namespace": "default",
+              "verb": "get",
+              "group": "",
+              "resource": "pods"
+            }
+          },
+          "status": {
+            "allowed": true,
+            "denied": false
+          }
+        }
+      }
+    },
+    "expected_status": "reviewed",
+    "expected_codes": []
   }
 ]

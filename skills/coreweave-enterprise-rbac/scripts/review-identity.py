@@ -93,7 +93,12 @@ def inspect_config(data, report):
         )
         return
     context = mapping(context["context"])
-    namespace = data.get("namespace_override", context.get("namespace", "default"))
+    native_namespace = context.get("namespace")
+    if native_namespace in (None, ""):
+        native_namespace = "default"
+    elif not isinstance(native_namespace, str):
+        raise ValueError("invalid context namespace")
+    namespace = data.get("namespace_override", native_namespace)
     report.require(
         namespace == data["expected_namespace"],
         "kubeconfig-namespace",
@@ -128,6 +133,12 @@ def inspect_config(data, report):
     report.require(
         settings.get("insecure-skip-tls-verify", False) is False, "tls-disabled", "Do not disable TLS verification."
     )
+    tls_name = settings.get("tls-server-name", "")
+    report.require(
+        isinstance(tls_name, str) and (not tls_name or tls_name.casefold() == (endpoint.hostname or "").casefold()),
+        "tls-name-review",
+        "A different TLS certificate name requires separate trust-path review.",
+    )
     report.require(
         "proxy-url" not in settings,
         "proxy-review",
@@ -147,6 +158,11 @@ def inspect_config(data, report):
         )
     for item in config.get("users", []):
         credential = mapping(item["user"])
+        report.require(
+            not ({"as", "as-uid", "as-groups", "as-user-extra"} & credential.keys()),
+            "impersonation-config",
+            "Configured impersonation is outside this identity review; do not infer the original subject's access.",
+        )
         report.require(
             not ({"exec", "auth-provider"} & credential.keys()),
             "credential-plugin",
@@ -232,7 +248,7 @@ def analyze(data, report, now):
         report.observations["authentication"] = "revoked in supplied metadata"
         auth_ok = False
     if auth_ok:
-        state = auth.get("state")
+        state = auth.get("state", "unknown")
         if state not in {"authenticated", "unauthenticated", "unknown"}:
             raise ValueError("unsupported authentication state")
         auth_ok = state == "authenticated"
@@ -252,6 +268,13 @@ def analyze(data, report, now):
             False,
             "authentication-route",
             "A 401 needs authentication-method and endpoint review; do not infer token expiry or grant access.",
+        )
+    if status is not None and not 200 <= status < 300 and status not in {401, 403}:
+        report.require(
+            False,
+            "request-outcome",
+            "The supplied request failed or redirected; the access decision alone does not explain it.",
+            unknown=True,
         )
     authorization = data.get("authorization")
     authz_ok = bound_record(data, authorization, report, now, "authorization")
@@ -293,7 +316,12 @@ def analyze(data, report, now):
     )
     if not authz_ok:
         return
-    review = mapping(authorization.get("review"))
+    if authorization.get("review") is None:
+        report.require(
+            False, "authorization-result-missing", "The access-review response was not supplied.", unknown=True
+        )
+        return
+    review = mapping(authorization["review"])
     report.require(
         review.get("kind") == "SelfSubjectAccessReview" and review.get("apiVersion") == "authorization.k8s.io/v1",
         "authorization-format",
@@ -303,8 +331,21 @@ def analyze(data, report, now):
     report.require(
         attributes == request, "authorization-action", "The supplied decision is for a different action or namespace."
     )
-    decision = mapping(review.get("status"))
+    if review.get("status") is None:
+        report.require(
+            False,
+            "authorization-result-missing",
+            "A request without a response status is not an access decision.",
+            unknown=True,
+        )
+        return
+    decision = mapping(review["status"])
     allowed, denied = decision.get("allowed"), decision.get("denied", False)
+    if allowed is None:
+        report.require(
+            False, "authorization-result-missing", "No allowed/not-allowed result was supplied.", unknown=True
+        )
+        return
     if not isinstance(allowed, bool) or not isinstance(denied, bool) or (allowed and denied):
         raise ValueError("invalid authorization decision")
     error = decision.get("evaluationError", "")
@@ -314,6 +355,12 @@ def analyze(data, report, now):
         not error,
         "authorization-evaluation",
         "The supplied authorization evaluation has an error; do not treat it as a clean decision.",
+        unknown=True,
+    )
+    report.require(
+        not (allowed and status == 403),
+        "authorization-response-conflict",
+        "The supplied allowed decision does not explain an observed 403; investigate the conflicting evidence.",
         unknown=True,
     )
     # No allowed/denied observation or grant request survives a scope, age or trust gap.

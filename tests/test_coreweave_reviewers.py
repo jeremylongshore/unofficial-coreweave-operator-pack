@@ -60,7 +60,7 @@ def test_shipped_evidence_contract(slug, filename, case, tmp_path):
         assert "cks.fixture.invalid" not in proc.stdout
         if case["expected_status"] != "reviewed":
             assert result["observations"].get("authorization") != "allowed in supplied decision"
-        if case["id"] == "identity-denied":
+        if case["id"] in {"identity-denied", "identity-denied-403"}:
             assert result["observations"]["minimum_permission_request"] == {
                 "source_pointer": "/requested_permission",
                 "scope": "approved namespace only",
