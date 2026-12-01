@@ -36,6 +36,7 @@ HELPERS = {
     "workload-health": "check-health.py",
     "cks-provisioning": "review-plan.py",
     "caios-stage-model": "review-transfer.py",
+    "observability": "review-telemetry.py",
 }
 EXTRA_HELPERS = {
     "enterprise-rbac": [("review-identity.py", "identity-cases.json")],
@@ -281,6 +282,12 @@ def main():
                                 )
                                 if classes != sorted(fixture["expected_classes"]):
                                     raise ValueError(name + ": incorrect failure signal " + fixture["id"])
+                            if filename == "review-telemetry.py":
+                                for key, value in fixture["expected_observations"].items():
+                                    if actual["observations"].get(key) != value:
+                                        raise ValueError(name + ": incorrect telemetry observation " + fixture["id"])
+                                if expected != "reviewed" and actual["observations"].get("coverage"):
+                                    raise ValueError(name + ": incomplete telemetry produced coverage statistics")
                             passed += 1
                 else:
                     # Existing raw-log/arithmetic tools retain their original self-test adapters.
