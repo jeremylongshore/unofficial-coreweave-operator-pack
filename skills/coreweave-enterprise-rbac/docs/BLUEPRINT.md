@@ -81,3 +81,25 @@ Pin the applicable endpoint/resource/version contract and access date during imp
 The shipped helper has deterministic success, refusal, incomplete and hostile-input fixture coverage. See the [pack evidence record](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/QUALITY.md) and [retained receipt](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/offline-results.json) for exact coverage and source hashes.
 
 Implementation is present for review. The proposed acceptance criteria above remain open wherever they require model behavior, runtime permission enforcement or a live account. Static grades and offline fixtures do not close those requirements.
+
+## Identity-review addition — 2026-12-01
+
+The access-boundary operator also owns the precondition for interpreting an access
+denial: the intended target, subject and credential must be the ones represented
+by the evidence. `review-identity.py` adds an offline, read-only review of redacted
+kubeconfig structure, owner-provided organization mapping and scope-bound supplied
+authentication/SelfSubjectAccessReview records. It does not invoke kubectl,
+credential plugins, external files, networks or a grant operation.
+
+The [identity contract and CW-S01 trace](../references/identity-evidence.md)
+preserve useful requirements from the consolidated installation guide. Source
+pointers, capture times, an input digest and explicit completeness preserve the
+review boundary without repeating credentials or tenant identifiers. An expired
+credential, ambiguous 403 and supplied authorization denial are separate outcomes;
+only a matching checked read can produce an advisory permission-request pointer.
+
+Verification uses `tests/fixtures/identity-cases.json`, the corresponding appended
+eval cases, CLI side-effect interception and an isolated copied-skill test. All
+existing role/binding cases and criteria are retained. Package and offline checks
+do not establish model behavior, a real identity, account compatibility or runtime
+permission enforcement; the original broader acceptance remains open.
