@@ -220,8 +220,10 @@ implemented helper; broader acceptance remains open in issue #29.
 
 The skill gains a self-contained common module, native-response fixtures, eval
 spec, detailed input/source reference, installed-skill and side-effect tests.
-Its tool grants narrow to Read/Python; no connector, live collector, platform
-change, report uploader or new agent permission is added. All 28 pre-existing
+Its declared tools become Read/Python for the packaged helper; Python prefix
+declarations are not a sandbox, and runtime enforcement remains unverified.
+No connector, live collector, platform change, report uploader or new agent
+permission is added. All 28 pre-existing
 skill scripts, 11 original eval specs, three agents, shared policies and the
 dated evidence receipt stay unchanged. Static/package/fixture evidence is
 separate from model/runtime/live acceptance. No retirement closure, release,
