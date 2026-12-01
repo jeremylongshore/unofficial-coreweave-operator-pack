@@ -12,10 +12,10 @@ gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
 
-@pytest.mark.parametrize("count", [15, 17])
+@pytest.mark.parametrize("count", [13, 15])
 def test_unreviewed_inventory_change_is_rejected(tmp_path, count):
     skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(count)]
-    assert any("Expected exactly 16" in error for error in gate.inventory_errors(skills))
+    assert any("Expected exactly 14" in error for error in gate.inventory_errors(skills))
 
 
 @pytest.mark.parametrize(
@@ -31,16 +31,18 @@ def test_unreviewed_inventory_change_is_rejected(tmp_path, count):
         "coreweave-prod-checklist",
         "coreweave-deploy-integration",
         "coreweave-multi-env-setup",
+        "coreweave-data-handling",
+        "coreweave-upgrade-migration",
     ],
 )
 def test_retired_tutorial_cannot_replace_an_operator_at_the_same_count(tmp_path, name):
-    skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(15)]
+    skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(13)]
     skills.append(tmp_path / name / "SKILL.md")
     assert any("retired entrypoint" in error for error in gate.inventory_errors(skills))
 
 
 def test_reviewed_inventory_passes(tmp_path):
-    skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(16)]
+    skills = [tmp_path / f"operator-{index}" / "SKILL.md" for index in range(14)]
     assert gate.inventory_errors(skills) == []
 
 

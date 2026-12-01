@@ -92,6 +92,8 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Compatibility and migration review](references/migration-review.md)
+
 - [Operator details and evidence boundaries](references/operator-notes.md)
 - [Inference client and collection review](references/client-boundaries.md)
 - [Promotion evidence, environments and rollback](references/promotion-review.md)

@@ -3,7 +3,7 @@
 [![CI](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**16 skills for GPU operations, evidence review and bounded provisioning workflows.**
+**14 skills for GPU operations, evidence review and bounded provisioning workflows.**
 Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWeave, Inc.
 The stable pack name is `coreweave-pack`. This community implementation is MIT licensed.
 
@@ -49,7 +49,6 @@ was used to validate this pack.
 | [coreweave-cks-provisioning](skills/coreweave-cks-provisioning/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-core-workflow-a](skills/coreweave-core-workflow-a/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-core-workflow-b](skills/coreweave-core-workflow-b/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
-| [coreweave-data-handling](skills/coreweave-data-handling/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-enterprise-rbac](skills/coreweave-enterprise-rbac/SKILL.md) | Read-only review | Identity and role/binding fixture reviewers |
 | [coreweave-fabric-diagnostics](skills/coreweave-fabric-diagnostics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-cost-leak-hunter](skills/coreweave-gpu-cost-leak-hunter/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
@@ -58,7 +57,6 @@ was used to validate this pack.
 | [coreweave-observability](skills/coreweave-observability/SKILL.md) | Read-only review | Native range-response telemetry fixture reviewer |
 | [coreweave-performance-tuning](skills/coreweave-performance-tuning/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-security-basics](skills/coreweave-security-basics/SKILL.md) | Read-only review | Static guide checks |
-| [coreweave-upgrade-migration](skills/coreweave-upgrade-migration/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-workload-health](skills/coreweave-workload-health/SKILL.md) | Read-only review | Fixture reviewer |
 
 The hello-world and local-dev tutorial slots are folded into inference preflight
@@ -68,7 +66,9 @@ authorization evidence checks. Generic SDK-patterns guidance is retained in
 inference client/collection review rather than a separate skill. Common-errors and
 debug-bundle are consolidated into incident Pod triage and support evidence.
 Production-checklist, deployment and environment-setup guidance is part of
-inference/training promotion preflight. See the
+inference/training promotion preflight. Data-flow/retention checks now belong to
+model staging and training; compatibility and rollback review belong to inference
+and training promotion. See the
 [portfolio decisions and migration destinations](docs/PORTFOLIO.md).
 
 The public CI title remains **UNOFFICIAL CI INTEGRATION FOR COREWEAVE**; its stable

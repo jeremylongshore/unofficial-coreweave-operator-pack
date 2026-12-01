@@ -228,3 +228,63 @@ skill scripts, 11 original eval specs, three agents, shared policies and the
 dated evidence receipt stay unchanged. Static/package/fixture evidence is
 separate from model/runtime/live acceptance. No retirement closure, release,
 provider/account execution or marketplace synchronization follows from this work.
+
+## 2026-12-01: consolidate artifact and migration reviews
+
+Maintainer decision under the owner's direction to remove tutorial/checklist
+slots without losing useful GPU operator checks. Data movement and recovery are
+real problems, but the separate `data-handling` and `upgrade-migration` guides
+duplicate stages of model staging and workload promotion. Neither has its own
+executable reviewer or eval spec. A second generic trigger does not add a distinct
+operating result. This decision retires those two entrypoints; it does not retire
+data integrity, checkpoint recovery or migration requirements.
+
+| Retired skill / issue | Maintained destination | Preserved operator value |
+| --- | --- | --- |
+| `coreweave-data-handling` / [#31](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/31) | [CAIOS artifact boundaries](../skills/coreweave-caios-stage-model/references/artifact-boundaries.md) and [training data/checkpoint review](../skills/coreweave-core-workflow-b/references/checkpoint-data-boundaries.md) | Provenance/license, source/destination ownership, classification, trusted integrity, Pod/PVC access, retention and bounded cleanup. Unknown license, destination ownership or retention holds transfer approval. |
+| `coreweave-upgrade-migration` / [#24](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/24) | [Inference compatibility/recovery](../skills/coreweave-core-workflow-a/references/migration-review.md) and [training runtime/checkpoint migration](../skills/coreweave-core-workflow-b/references/migration-review.md) | Current/target compatibility evidence, staged acceptance, separately costed replacement capacity, retained artifacts and honest rollback limits. Missing compatibility or irreversible conversion blocks a safe-to-upgrade verdict. |
+
+Each installed destination is self-contained and linked from its skill. Original
+CW-S18/CW-S11 designs remain pinned in Git and every REQ-1–5 has a destination and
+explicit evidence limit. The new references add manual review, not an automated
+transfer approval, compatibility solver or expanded helper evaluation. An existing
+helper pass cannot override a missing license/retention/compatibility gate.
+
+The upgrade guide's removed cost helper/policy are byte-identical duplicates of
+the canonical shared files. Six retained billable workflows keep their existing
+local gates; the sync registry no longer recreates a retired skill. Shared policy,
+remaining Python helpers, all 12 eval packages and three agents are unchanged.
+The inventory becomes **14 skills / 12 eval packages**, with twelve retirements in
+total. Security basics and performance tuning still need their own value/depth
+review and eval specs. The gate rejects either retired entrypoint even if another
+operator is removed to keep the count unchanged.
+
+Close #24/#31 as retired / not planned only after the source PR and required CI
+pass. Do not mark their original implementation acceptance completed. Reopen
+#31 for a concrete cross-workflow data-governance outcome that staging/training
+cannot cover, with explicit input/output and negative cases. Reopen #24 for a
+distinct compatibility/recovery analysis that the workload operators cannot
+cover, with version-bound evidence and negative cases. A generic migration or
+storage checklist alone does not justify another slot.
+
+### Original v2 outcomes remain requirements
+
+This is a current portfolio decision, not the final eight-operator scope approval
+requested by Bead `claude-k1qr.3`. That decision, the missing historical pain
+catalog mappings, named PRD/ARD deliverables and marketplace integration stay
+open. The original outcome requirements must survive entrypoint consolidation:
+
+| Original proposed operator | Current destination / remaining work |
+| --- | --- |
+| CKS bootstrap | CKS provisioning, RBAC and workload verification; original bootstrap PRD/ARD, first-workload and integration acceptance remain separate. |
+| GPU node forensics | Retained node-forensics operator; original design/behavioral/live acceptance is not inferred from static grades. |
+| Fabric diagnostics | Retained fabric operator; full original design and transport acceptance remain scoped requirements. |
+| Distributed training launch | Training operator; original launch PRD/ARD and full rank/topology acceptance still need reconciliation. |
+| Checkpoint and resume | Training recovery/data/migration references plus finite existing helper checks; original checkpoint implementation and restore acceptance remain incomplete. |
+| Storage and data pipeline | CAIOS staging and training data boundaries; original pipeline design/implementation and broader data-flow enforcement remain incomplete. |
+| Inference cold start | Inference and performance operators; original cold-start design and measured behavioral acceptance remain incomplete. |
+| Cost and capacity | GPU cost/capacity operator; original financial/provenance and implementation acceptance remain separately evidenced. |
+
+No original child task is closed by that mapping. No model/runtime/live test,
+account operation, release, artifact publication or marketplace mirror update is
+performed by this consolidation.
