@@ -196,3 +196,35 @@ output and negative acceptance that the maintained workflows cannot cover.
 Inference #18, training #19 and CI #33 remain open independently. Original scope,
 per-skill design/implementation and marketplace integration are not completed
 by this decision. No account/provider, release, publish or mirror action occurs.
+
+## 2026-12-01: deepen the telemetry operator
+
+Retain `coreweave-observability`: checking whether GPU telemetry can be interpreted
+is a distinct operator outcome before health and cost analysis. The maintained
+inventory stays 16 skills; eval packages increase from 11 to 12. Four retained
+guides still lack eval specs and require independent value/implementation review.
+
+The original offline reviewer parses supplied native Prometheus range matrices
+for one reviewed gauge, paired source timestamps and exporter-up observations.
+It checks explicit metadata/unit/domain, datasource/resource/exporter identity,
+assignment validity, time-grid/cardinality and sample-age boundaries. Empty,
+failed, stale, foreign, duplicate, partial and non-finite data never becomes
+reported zero. Per-GPU summaries do not hide gaps behind a global average.
+
+A recent evaluation time is not source-sample freshness. Fresh Prometheus samples
+still do not prove fresh DCGM measurement-cache state, physical health or savings.
+Those remain unestablished. Field semantics/unit metadata and source provenance
+are supplied contracts, not authenticated vendor claims. Shared/MIG, counters,
+histograms, actual alert delivery and whole-platform health remain outside the
+implemented helper; broader acceptance remains open in issue #29.
+
+The skill gains a self-contained common module, native-response fixtures, eval
+spec, detailed input/source reference, installed-skill and side-effect tests.
+Its declared tools become Read/Python for the packaged helper; Python prefix
+declarations are not a sandbox, and runtime enforcement remains unverified.
+No connector, live collector, platform change, report uploader or new agent
+permission is added. All 28 pre-existing
+skill scripts, 11 original eval specs, three agents, shared policies and the
+dated evidence receipt stay unchanged. Static/package/fixture evidence is
+separate from model/runtime/live acceptance. No retirement closure, release,
+provider/account execution or marketplace synchronization follows from this work.

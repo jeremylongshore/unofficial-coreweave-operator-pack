@@ -20,10 +20,10 @@ A healthy-looking Pod is not proof of GPU activity; usage is not an invoice; an 
 code alone does not authorize hardware recovery. Missing evidence remains unknown.
 
 The three original diagnostic helpers remain available for raw logs and cost rows.
-Eight reviewed workflows cover inference, DDP training, access, CI, incidents,
-Terraform plans, CAIOS transfers and workload/GPU health. Access has identity
+Nine reviewed workflows cover inference, DDP training, access, CI, incidents,
+Terraform plans, CAIOS transfers, workload/GPU health and GPU telemetry coverage. Access has identity
 and role/binding helpers; incidents have Pod-triage and timeline/recovery helpers.
-Ten offline reviewer commands cover those eight workflows. Three read-only plugin
+Eleven offline reviewer commands cover those nine workflows. Three read-only plugin
 agents preload the relevant skills to review supplied findings; their execution
 permissions remain restricted. Direct skill use works without agent orchestration.
 
@@ -55,7 +55,7 @@ was used to validate this pack.
 | [coreweave-gpu-cost-leak-hunter](skills/coreweave-gpu-cost-leak-hunter/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-node-forensics](skills/coreweave-gpu-node-forensics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-incident-runbook](skills/coreweave-incident-runbook/SKILL.md) | Read-only review | Pod triage and timeline/recovery fixture reviewers |
-| [coreweave-observability](skills/coreweave-observability/SKILL.md) | Read-only review | Static guide checks |
+| [coreweave-observability](skills/coreweave-observability/SKILL.md) | Read-only review | Native range-response telemetry fixture reviewer |
 | [coreweave-performance-tuning](skills/coreweave-performance-tuning/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-security-basics](skills/coreweave-security-basics/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-upgrade-migration](skills/coreweave-upgrade-migration/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
@@ -103,7 +103,7 @@ python -m pytest -q tests
 ```
 
 The gate delegates schema and rubric checks to the Tons of Skills marketplace validator (pinned commit),
-checks installed references and agent preloads, checks all 11 eval-spec packages,
+checks installed references and agent preloads, checks all 12 eval-spec packages,
 replays deterministic contracts and runs gitleaks. It reports model judgments as
 NOT RUN. Run a skill's helper with its packaged example for standalone inspection.
 Terraform templates have separate mock-provider tests; install the pinned providers

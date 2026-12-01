@@ -19,6 +19,7 @@ HELPERS = {
     "workload-health": "check-health.py",
     "cks-provisioning": "review-plan.py",
     "caios-stage-model": "review-transfer.py",
+    "observability": "review-telemetry.py",
 }
 CASES = [
     (slug, filename, case)
@@ -58,6 +59,17 @@ def test_shipped_evidence_contract(slug, filename, case, tmp_path):
     assert proc.returncode == {"reviewed": 0, "blocked": 2, "incomplete": 3}[result["status"]]
     assert "SECRET_CANARY" not in proc.stdout + proc.stderr
     assert not proc.stderr
+    if filename == "review-telemetry.py":
+        for key, value in case["expected_observations"].items():
+            assert result["observations"].get(key) == value
+        for private in ("fixture-gpu-A", "fixture-pod", "fixture-exporter", "fixture_gpu_busy_ratio"):
+            assert private not in proc.stdout
+        assert result["observations"].get("workload_health", "not established") == "not established"
+        assert result["observations"].get("measurement_cache_freshness", "not established") == "not established"
+        assert result["observations"].get("savings", "not established") == "not established"
+        if case["expected_status"] != "reviewed":
+            assert not result["observations"].get("coverage")
+            assert "reported_zero_series" not in result["observations"]
     if filename == "review-triage.py":
         assert sorted({s["class"] for s in result["observations"].get("failure_signals", [])}) == sorted(
             case["expected_classes"]
