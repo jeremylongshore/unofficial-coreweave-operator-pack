@@ -101,3 +101,30 @@ missing operator outcome with distinct inputs, output and negative acceptance
 that the maintained access operator cannot cover. The retained RBAC acceptance
 issue remains independent; the older eight-operator scope proposal and marketplace
 release/intake requirements are not settled by this inventory change.
+
+## 2026-12-01: consolidate generic SDK patterns into inference review
+
+This decision leaves 21 maintained skills and 11 eval packages. The standalone
+`coreweave-sdk-patterns` guide offered general adapter advice without a distinct
+GPU operator result, executable adapter or dedicated eval. Its useful supporting
+checks belong in the release workflow that depends on those clients.
+
+The maintained destination is [inference client and collection review](../skills/coreweave-core-workflow-a/references/client-boundaries.md).
+It preserves interface selection, endpoint/credential boundaries, deadlines,
+bounded retries, sanitized typed errors and complete collection rules. It also
+retains the CW-S04 requirement trace and immutable original design link. Current
+public client/API documentation is referenced; no proprietary skills were copied.
+
+No new adapter, helper or forwarding skill is shipped. The inference helper does
+not implement transport, pagination or retries; its existing eval does not prove
+those behaviors. All existing skill scripts, agents and 11 eval specs are
+byte-identical. The dated 26-skill receipt stays historical. Runtime, model and
+live acceptance are not declared complete by moving this guidance.
+
+Close [#17](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/17)
+as consolidated/retired only after the focused PR merges with required checks.
+Reopen for a concrete missing GPU operating outcome with distinct inputs, output
+and negative acceptance that the maintained inference workflow cannot cover.
+The inference acceptance issue remains open independently. The older portfolio
+scope decision, remaining per-skill designs/implementation and marketplace
+integration are not resolved by this consolidation.
