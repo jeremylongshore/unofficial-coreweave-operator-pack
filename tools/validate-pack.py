@@ -43,15 +43,22 @@ FLAGSHIPS = {
     "gpu-node-forensics": "triage.py",
     "gpu-cost-leak-hunter": "rank-and-report.py",
 }
-EXPECTED_SKILL_COUNT = 23
-RETIRED_SKILLS = {"coreweave-hello-world", "coreweave-local-dev-loop", "coreweave-cost-tuning"}
+EXPECTED_SKILL_COUNT = 22
+RETIRED_SKILLS = {
+    "coreweave-hello-world",
+    "coreweave-local-dev-loop",
+    "coreweave-cost-tuning",
+    "coreweave-install-auth",
+}
 
 
 def inventory_errors(skills):
     """Keep the reviewed inventory and retired entrypoints explicit."""
     errors = []
     if len(skills) != EXPECTED_SKILL_COUNT:
-        errors.append("Expected exactly 23 maintained skills; review docs/PORTFOLIO.md before changing this contract.")
+        errors.append(
+            f"Expected exactly {EXPECTED_SKILL_COUNT} maintained skills; review docs/PORTFOLIO.md before changing this contract."
+        )
     for skill in skills:
         if skill.parent.name in RETIRED_SKILLS:
             errors.append(skill.parent.name + ": retired entrypoint; use the destination in docs/PORTFOLIO.md.")

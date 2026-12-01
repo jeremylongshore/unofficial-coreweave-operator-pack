@@ -71,3 +71,33 @@ checks are verified. This does not complete their old implementation acceptance
 by assertion. Reopen only for a concrete missing operator outcome, distinct
 inputs/outputs and negative acceptance that the maintained destinations cannot
 cover. All other skill acceptance issues remain independent.
+
+## 2026-12-01: consolidate installation/authentication into access review
+
+The maintained inventory is 22 skills and 11 eval packages. A separate installation
+entrypoint duplicated the access operator's identity, scope and least-privilege
+preconditions. Its useful outcome is access-failure diagnosis before a GPU
+operation, not another first-connection tutorial.
+
+`coreweave-install-auth` is retired into
+[the RBAC identity/credential review](../skills/coreweave-enterprise-rbac/references/identity-evidence.md).
+The retained skill adds an original offline helper, redacted structured inputs,
+synthetic positive and negative fixture cases and corresponding eval cases. It distinguishes native
+context/namespace/endpoint mismatch, supplied credential expiry/revocation,
+ambiguous 403s and matched authorization decisions. It never executes credential
+plugins, reads input credential-file references, calls an account or grants access.
+A permission request points only to the approved diagnostic read.
+
+The original CW-S01 blueprint remains recoverable from Git; its requirement trace
+is retained in the access reference. All existing RBAC fixtures/criteria and all
+28 existing skill scripts are unchanged. The 11 eval packages remain; model
+judgments and live/platform/runtime enforcement are not claimed by offline checks.
+No automatic alias, forwarding skill or replacement tutorial entrypoint is added.
+
+Close [#14](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/14)
+as consolidated/retired only after its focused PR merges with required checks.
+This does not mark its old live/model acceptance complete. Reopen for a concrete
+missing operator outcome with distinct inputs, output and negative acceptance
+that the maintained access operator cannot cover. The retained RBAC acceptance
+issue remains independent; the older eight-operator scope proposal and marketplace
+release/intake requirements are not settled by this inventory change.
