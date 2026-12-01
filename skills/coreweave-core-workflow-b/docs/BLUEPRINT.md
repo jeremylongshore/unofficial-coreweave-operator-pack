@@ -9,7 +9,7 @@
 | Status | Draft design; implementation and release acceptance remain open |
 | Owner / decision authority | Jeremy Longshore, maintainer |
 | Reviewers | Technical/security reviewers unassigned; assignment required before release decision |
-| Generated / updated / review date | 2026-11-05 / 2026-11-05 / before release |
+| Generated / updated / review date | 2026-11-05 / 2026-12-01 / before release |
 | Classification | Public technical design; synthetic examples only |
 | Sources | User-approved scope (provided); repository draft (observed); candidate primary reference below (verification pending for implementation) |
 | Assumptions | This distinct operator outcome warrants a separate skill; evaluate during implementation |
@@ -103,3 +103,16 @@ No new command, permission, parser or execution path is introduced; this does
 not expand the existing helper/eval contract or pass the migrated criteria.
 Model/runtime/live acceptance and the original checkpoint/storage implementation
 requirements remain open.
+
+
+## Consolidated performance planning — 2026-12-01
+
+The installed [performance-review reference](../references/performance-review.md)
+preserves CW-S13 REQ-1–5 and its original immutable design after retiring the
+standalone performance-tuning guide. It routes comparable baseline/candidate
+records, confounders, quality, failed work, owner budget and stop/recovery controls
+through this training preflight. No benchmark, metric collector, comparison
+calculator or new permission is added. The existing helper, cost gate and eval
+specification are unchanged; their fixtures do not establish the migrated manual
+controls or model/runtime/live acceptance. Missing baseline/window/quality/cost
+evidence remains incomplete and cannot authorize a performance or savings claim.

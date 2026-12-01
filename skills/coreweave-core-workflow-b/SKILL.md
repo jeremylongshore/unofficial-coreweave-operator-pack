@@ -65,6 +65,12 @@ when moving a training revision between environments. Keep target identities,
 cost approvals, exact artifacts and checkpoint-restoration evidence separate;
 a prior revision's pass does not establish this launch's acceptance.
 
+For tuning, use the [training performance review](references/performance-review.md).
+Preserve comparable workload/topology/windows, failed work, quality and checkpoint
+effects alongside the proposed budget and stop conditions. This supporting
+CW-S13 review launches no benchmark and does not expand the training helper's
+fixture verdicts.
+
 ## Examples
 
 Set `CW_CONTEXT` and `CW_NAMESPACE` from the approved access request. Set each referenced resource variable to the exact owner-selected resource, not a wildcard or the first matching Pod.
@@ -96,6 +102,7 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Training performance experiment review](references/performance-review.md)
 - [Training data and checkpoint boundaries](references/checkpoint-data-boundaries.md)
 - [Runtime and checkpoint migration review](references/migration-review.md)
 

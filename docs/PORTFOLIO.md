@@ -2,6 +2,10 @@
 
 Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWeave, Inc.
 
+Current inventory: **12 skills / 12 existing eval packages** under
+CW-PORTFOLIO-SEC-PERF-1 below. Earlier dated decisions retain their historical
+inventory counts and evidence limits.
+
 ## Admission rule
 
 A skill needs a distinct operator problem, explicit inputs and an actionable
@@ -282,9 +286,83 @@ open. The original outcome requirements must survive entrypoint consolidation:
 | Distributed training launch | Training operator; original launch PRD/ARD and full rank/topology acceptance still need reconciliation. |
 | Checkpoint and resume | Training recovery/data/migration references plus finite existing helper checks; original checkpoint implementation and restore acceptance remain incomplete. |
 | Storage and data pipeline | CAIOS staging and training data boundaries; original pipeline design/implementation and broader data-flow enforcement remain incomplete. |
-| Inference cold start | Inference and performance operators; original cold-start design and measured behavioral acceptance remain incomplete. |
+| Inference cold start | Inference preflight and its performance-review reference; original cold-start design and measured behavioral acceptance remain incomplete. |
 | Cost and capacity | GPU cost/capacity operator; original financial/provenance and implementation acceptance remain separately evidenced. |
 
 No original child task is closed by that mapping. No model/runtime/live test,
 account operation, release, artifact publication or marketplace mirror update is
 performed by this consolidation.
+
+## 2026-12-01: consolidate security and performance guidance
+
+| Metadata | Value |
+| --- | --- |
+| Document ID / type | CW-PORTFOLIO-SEC-PERF-1 / portfolio and architecture decision |
+| Schema / template | Local design envelope 1.0 / Blueprint Docs 3.0.0 |
+| Status / authority | Maintainer consolidation decision under the owner's operator-value direction; implementation/closure gated by PR and final CI |
+| Owner / reviewers | Jeremy Longshore, maintainer; automated gate evidence recorded separately, independent human/model/live acceptance unassigned |
+| Generated / updated / review date | 2026-12-01 / 2026-12-01 / before reintroducing either entrypoint |
+| Classification / sources | Public; issue contracts provided, base 27f5068 source verified, consolidation derived |
+| Assumptions / unknowns | Supporting checks fit existing operator workflows; actual demand, runtime behavior and wider acceptance remain unknown |
+| Related / supersession | Issues #22/#26 and retained #32/#18/#19; supersedes the earlier 14-skill placement of the two guides, preserving every original outcome requirement |
+
+### Decision and migration
+
+Security and comparable experiments matter to GPU operators. The two standalone
+guides provide manual advice that belongs inside access and workload preflight;
+neither has a distinct executable reviewer or eval contract. Keeping duplicate
+entrypoints adds another trigger without another observed operating result.
+Retire the standalone slots and retain their useful controls in installed,
+self-contained references. No measured usage ranking or claim that the underlying
+security/performance problems are solved supports this decision.
+
+| Retired entrypoint / source contract | Maintained destination | Preserved value and unfinished acceptance |
+| --- | --- | --- |
+| `coreweave-security-basics` / CW-S09 / [#22](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/22) | [RBAC workload-security review](../skills/coreweave-enterprise-rbac/references/workload-security.md), under [#32](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/32) | Credential audiences, Pod/Secret/PVC privilege paths, privileged containers/hostPath/wildcards, actual network enforcement and disruption-aware policy proposals. The new reference is manual; no Pod manifest scanner, network test or comprehensive security verdict is implemented. |
+| `coreweave-performance-tuning` / CW-S13 / [#26](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/26) | [Inference experiment review](../skills/coreweave-core-workflow-a/references/performance-review.md) and [training experiment review](../skills/coreweave-core-workflow-b/references/performance-review.md), under [#18](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/18)/[#19](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/19) | Identity/window/metric comparability, confounders, quality and failed work, owner budget/stop conditions and cost-gated benchmarks. No benchmark runner, comparison calculator, speedup or savings verdict is added. |
+
+All REQ-CW-S09-1–5 and REQ-CW-S13-1–5 have an explicit destination and evidence
+limit. The original [security design](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/blob/27f506877dd9eb6e7f8f2dea5bfebfd9957c7c57/skills/coreweave-security-basics/docs/BLUEPRINT.md)
+and [performance design](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/blob/27f506877dd9eb6e7f8f2dea5bfebfd9957c7c57/skills/coreweave-performance-tuning/docs/BLUEPRINT.md)
+remain immutable in Git. Existing PRD/ARD, original eight-outcome scope approval,
+missing historical Dxx mappings and model/runtime/live acceptance stay open.
+This is entrypoint consolidation, not completion of the retired guides' tests.
+
+### Implementation boundary and risks
+
+The performance guide's removed policy/helper are exact canonical shared-file
+duplicates. The five remaining billable workflows retain their local gates and
+unchanged approval/teardown contract. The sync registry drops the retired name;
+the inventory gate refuses either retired name even at the correct total count.
+The access agent removes only the retired preload; its existing RBAC preload
+exposes the supporting reference, and every tool, model and permission limit is
+unchanged. No Skill/Agent invocation or new runtime capability is granted.
+
+| Risk / inherent exposure | Control / evidence requirement | Residual exposure, trigger and owner |
+| --- | --- | --- |
+| RISK-CW-SP-1: drop meaningful security controls; high | CTRL-CW-SP-1: retain all CW-S09 IDs, negative cases and source pointers in the installed RBAC reference; verify local links and package contents | Actual manifest detection/enforcement remains unproved; maintainer reopens for a distinct evidence-backed reviewer |
+| RISK-CW-SP-2: imply benchmark success from unrelated fixtures; high | CTRL-CW-SP-2: preserve CW-S13 comparability/unknown/cost controls and label manual acceptance separately; retained helpers/specs remain byte-identical | No observed performance or live spend result; workload owner supplies an authorized experiment and its proof |
+| RISK-CW-SP-3: lose spend or reviewer boundaries; high | CTRL-CW-SP-3: verify canonical duplicate hashes, all remaining copies, and the agent's exact preload-only diff; no executor is added | Runtime enforcement remains unverified; maintainer reviews any later expanded execution scope |
+
+No credential disclosure, unauthorized mutation or fabricated healthy/savings
+verdict is acceptable. Owner approval for any future live action is separate
+from this portfolio decision. Validation records source hashes, actual commands,
+package contents and limits in `.cache/` and the PR; model behavior is NOT RUN.
+The original dated `offline-results.json` remains unchanged.
+
+### Closure and reopening
+
+Close #22/#26 as **retired / not planned** only after the source PR and required
+final CI pass, with migration comments and the retained issues left open. Do not
+check off their original implementation/model/live acceptance as completed.
+Reopen #22 for a distinct manifest/privilege/network review with concrete inputs,
+outputs and negative cases beyond the access operator. Reopen #26 for a distinct,
+version-bound experiment-comparison outcome with baseline/window/quality/cost
+evidence that the workload operators cannot cover. Another generic checklist or
+a static grade alone does not justify restoring a standalone slot.
+
+This leaves **12 maintained operators / 12 existing eval packages**, fourteen
+entrypoint retirements in total. The retained helpers and 12 eval specifications
+are unchanged; their passing cases do not cover the moved manual controls. No
+account call, billable action, release, package publication or marketplace mirror
+write is part of this change.

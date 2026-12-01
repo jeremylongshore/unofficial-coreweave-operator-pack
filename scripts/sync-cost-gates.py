@@ -10,7 +10,6 @@ BILLABLE = (
     "core-workflow-a",
     "core-workflow-b",
     "ci-integration",
-    "performance-tuning",
     "cks-provisioning",
     "caios-stage-model",
 )
