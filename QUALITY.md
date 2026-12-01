@@ -6,8 +6,12 @@ Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWea
 
 ## Current portfolio — 2026-12-01
 
-The current inventory is 14 skills after twelve documented standalone-entrypoint
-retirements/consolidations. Data-flow/retention and migration/recovery guidance
+The current inventory is 12 skills after fourteen documented standalone-entrypoint
+retirements/consolidations. Workload-security guidance now belongs to RBAC review,
+and experiment planning belongs to inference/training preflight. These references
+do not add a scanner, benchmark, performance verdict or new helper coverage. The
+access reviewer drops one retired preload; its tools, model and permission limits
+are unchanged. Data-flow/retention and migration/recovery guidance
 now lives in model staging and inference/training references. These manual checks
 do not expand the retained helper eval contracts. Production, deployment and environment checks are now
 part of inference/training promotion preflight, under their existing cost gates.
@@ -49,7 +53,12 @@ Diagnostic regressions cover RDMA resource defaulting and per-container separati
 
 ## Current coverage that remains open
 
-The 2 retained guides without eval specs (security basics and performance tuning) have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 14 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
+All 12 retained operators have their existing eval packages. Supporting manual
+CW-S09 workload-security and CW-S13 performance controls remain outside those
+helper contracts. Privileged/hostPath manifest detection, network enforcement,
+experiment comparability and measured performance are not established by this
+consolidation. All 12 retained skill blueprints have proposed acceptance criteria
+that exceed the observed offline coverage; moved requirements remain open.
 
 No live CoreWeave account, GPU workload, model upload, capacity reservation, billing invoice, recovery or real deployment was exercised. No paid model evaluation, trigger-quality measurement, baseline value comparison, model variance result, production certification, endorsement or partnership is claimed. Plugin agents were checked statically; their skill preloads and tool restrictions still need runtime verification in the deployment environment.
 

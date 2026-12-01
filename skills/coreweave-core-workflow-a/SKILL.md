@@ -1,6 +1,6 @@
 ---
 name: coreweave-core-workflow-a
-description: 'Review a CoreWeave self-managed inference release, readiness and GPU scheduling. Use when reviewing container images and staging manifests, deploying a model on CKS, checking KServe prerequisites, or diagnosing an inference rollout. Trigger with coreweave inference service, coreweave model serving, coreweave kserve, or coreweave container preflight.'
+description: 'Review a CoreWeave self-managed inference release, readiness and GPU scheduling. Use when reviewing staging manifests or performance experiments, deploying a model on CKS, checking KServe prerequisites, or diagnosing an inference rollout. Trigger with coreweave inference service, coreweave performance, coreweave kserve, or coreweave container preflight.'
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(python3:*), Grep
 version: 1.15.0
 license: MIT
@@ -60,6 +60,12 @@ Bind results to the exact revision and target, preserve separate environment
 identities, and hold failed or unproved critical gates. This review neither
 authorizes deployment nor replaces the cost gate or workload acceptance.
 
+Review [performance experiment boundaries](references/performance-review.md)
+before proposing tuning or more capacity. Bind baseline/candidate observations
+to comparable workloads and measurement windows, with owner budget and stop
+conditions. This manual CW-S13 review does not add a benchmark or extend the
+inference helper's acceptance coverage.
+
 ## Examples
 
 Set `CW_CONTEXT` and `CW_NAMESPACE` from the approved access request. Set each referenced resource variable to the exact owner-selected resource, not a wildcard or the first matching Pod.
@@ -92,6 +98,7 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Inference performance experiment review](references/performance-review.md)
 - [Compatibility and migration review](references/migration-review.md)
 
 - [Operator details and evidence boundaries](references/operator-notes.md)

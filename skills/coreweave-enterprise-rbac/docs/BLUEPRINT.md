@@ -9,7 +9,7 @@
 | Status | Draft design; implementation and release acceptance remain open |
 | Owner / decision authority | Jeremy Longshore, maintainer |
 | Reviewers | Technical/security reviewers unassigned; assignment required before release decision |
-| Generated / updated / review date | 2026-11-05 / 2026-11-05 / before release |
+| Generated / updated / review date | 2026-11-05 / 2026-12-01 / before release |
 | Classification | Public technical design; synthetic examples only |
 | Sources | User-approved scope (provided); repository draft (observed); candidate primary reference below (verification pending for implementation) |
 | Assumptions | This distinct operator outcome warrants a separate skill; evaluate during implementation |
@@ -103,3 +103,16 @@ eval cases, CLI side-effect interception and an isolated copied-skill test. All
 existing role/binding cases and criteria are retained. Package and offline checks
 do not establish model behavior, a real identity, account compatibility or runtime
 permission enforcement; the original broader acceptance remains open.
+
+
+## Consolidated workload security — 2026-12-01
+
+The installed [workload-security reference](../references/workload-security.md)
+preserves CW-S09 REQ-1–5 and its original immutable design after retiring the
+standalone security-basics entrypoint. It routes credential audiences, Pod/mount
+privilege paths, network enforcement and disruption-aware proposals through this
+access-boundary workflow. This is manual review: the existing two helpers and
+eval specification are unchanged. Their cases do not implement privileged/hostPath
+manifest detection, admission/network tests or the migrated model/live criteria.
+Those requirements remain open under this operator's issue. The read-only access
+agent drops the retired preload while retaining this skill and its tool limits.

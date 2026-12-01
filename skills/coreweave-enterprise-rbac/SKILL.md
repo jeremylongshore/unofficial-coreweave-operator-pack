@@ -3,7 +3,7 @@ name: coreweave-enterprise-rbac
 description: 'Review CoreWeave identity, credential and RBAC evidence before GPU
   operations. Use when diagnosing wrong-cluster access, expired credentials,
   denied reads or privilege paths. Trigger with "coreweave auth", "coreweave
-  kubeconfig", "coreweave rbac", "coreweave permissions" or "coreweave team access".'
+  kubeconfig", "coreweave rbac", "coreweave security", "coreweave permissions" or "coreweave team access".'
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(python3:*), Grep
 version: 1.15.0
 license: MIT
@@ -53,6 +53,12 @@ These procedures complement [CoreWeave’s official skills](https://github.com/c
 
 6. Live allowed/denied checks need separate authorization and the intended staging identity. Keep revocation, token expiry and audit ownership explicit. Namespace isolation alone does not establish regulatory compliance. Neither offline mode establishes a live authorization decision or applies a grant.
 
+For workload security, use the [security and access-boundary review](references/workload-security.md).
+Inspect privileged containers, hostPath mounts and wildcard bindings alongside
+credential, Pod/mount and network evidence; missing coverage remains incomplete.
+Its manual CW-S09 controls remain outside the two existing helper contracts;
+their fixture results do not establish admission or network-policy enforcement.
+
 ## Examples
 
 Set `CW_CONTEXT` and `CW_NAMESPACE` from the approved access request. Set each referenced resource variable to the exact owner-selected resource, not a wildcard or the first matching Pod.
@@ -84,6 +90,7 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Workload security, mounts and network boundaries](references/workload-security.md)
 - [Operator details and evidence boundaries](references/operator-notes.md)
 - [Primary reference 1](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 - [Primary reference 2](https://docs.coreweave.com/products/cks/auth-access/managed-auth/kubeconfig)
