@@ -21,9 +21,10 @@ code alone does not authorize hardware recovery. Missing evidence remains unknow
 
 The three original diagnostic helpers remain available for raw logs and cost rows.
 Nine reviewed workflows cover inference, DDP training, access, CI, incidents,
-Terraform plans, CAIOS transfers, workload/GPU health and GPU telemetry coverage. Access has identity
-and role/binding helpers; incidents have Pod-triage and timeline/recovery helpers.
-Eleven offline reviewer commands cover those nine workflows. Three read-only plugin
+Terraform plans, CAIOS transfers, workload/GPU health and GPU telemetry coverage. Access has identity,
+role/binding and declared Pod-field helpers; incidents have Pod-triage and
+timeline/recovery helpers.
+Twelve offline reviewer commands cover those nine workflows. Three read-only plugin
 agents preload the relevant skills to review supplied findings; their execution
 permissions remain restricted. Direct skill use works without agent orchestration.
 
@@ -49,7 +50,7 @@ was used to validate this pack.
 | [coreweave-cks-provisioning](skills/coreweave-cks-provisioning/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-core-workflow-a](skills/coreweave-core-workflow-a/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-core-workflow-b](skills/coreweave-core-workflow-b/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
-| [coreweave-enterprise-rbac](skills/coreweave-enterprise-rbac/SKILL.md) | Read-only review | Identity and role/binding fixture reviewers |
+| [coreweave-enterprise-rbac](skills/coreweave-enterprise-rbac/SKILL.md) | Read-only review | Identity, role/binding and declared Pod-field reviewers |
 | [coreweave-fabric-diagnostics](skills/coreweave-fabric-diagnostics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-cost-leak-hunter](skills/coreweave-gpu-cost-leak-hunter/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-node-forensics](skills/coreweave-gpu-node-forensics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
@@ -59,9 +60,10 @@ was used to validate this pack.
 
 Workload security review belongs to the RBAC access-boundary operator; performance
 experiment planning belongs to inference/training preflight. Their supporting
-references preserve the original controls and explicit unknowns. The 12 retained
-eval packages cover their existing helper contracts; they do not newly validate
-the migrated manual security/performance controls.
+references preserve the original controls and explicit unknowns. The RBAC Pod
+reviewer adds finite checks for declared host access, without an isolation or
+policy-enforcement verdict. The 12 eval packages cover their documented helper
+contracts; broader security and performance controls remain unproved.
 
 The hello-world and local-dev tutorial slots are folded into inference preflight
 references. Cost-tuning guidance is part of GPU usage/cost review. Installation/authentication

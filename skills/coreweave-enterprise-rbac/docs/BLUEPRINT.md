@@ -116,3 +116,23 @@ eval specification are unchanged. Their cases do not implement privileged/hostPa
 manifest detection, admission/network tests or the migrated model/live criteria.
 Those requirements remain open under this operator's issue. The read-only access
 agent drops the retired preload while retaining this skill and its tool limits.
+
+
+## Declared Pod host-access addition — 2026-12-01
+
+`review-pod-security.py` consumes an explicitly selected native Pod JSON snapshot
+through the [bounded input contract](../references/pod-security-evidence.md). It
+binds intended context/namespace/name/UID, resource-version presence, capture time
+and completeness before interpreting declared host access. Regular, init and
+ephemeral privileged containers, hostPath configuration, host namespace sharing
+and Windows host-process fields have independent positive/negative fixtures.
+Source pointers and digests accompany qualified findings; private field values
+are not echoed and embedded commands/paths have no execution or file-read role.
+
+This supplies finite evidence toward CW-S09 REQ-1/3/4/5 and CW-S19 REQ-1/4/5.
+Existing access/identity helper code, criteria and cases are preserved. Neither a
+subject-to-action matrix nor admission/network/complete privilege-path assurance
+is implemented by this addition. All proposed broader, model/runtime/live and
+release acceptance remains open. The three restricted agents and their tools,
+models and permission boundaries are unchanged; the parent supplies helper
+results rather than granting the access agent command execution.

@@ -51,13 +51,15 @@ These procedures complement [CoreWeave’s official skills](https://github.com/c
 
 5. Use `review-access.py` for supplied roles/bindings. Review cross-namespace and escalation paths, including Pod creation, Secrets, RoleBindings and service-account token creation. Quotas constrain resource consumption, not access to another tenant’s data.
 
-6. Live allowed/denied checks need separate authorization and the intended staging identity. Keep revocation, token expiry and audit ownership explicit. Namespace isolation alone does not establish regulatory compliance. Neither offline mode establishes a live authorization decision or applies a grant.
+6. Live allowed/denied checks need separate authorization and the intended staging identity. Keep revocation, token expiry and audit ownership explicit. Namespace isolation alone does not establish regulatory compliance. None of the offline modes establishes a live authorization decision or applies a grant.
 
 For workload security, use the [security and access-boundary review](references/workload-security.md).
 Inspect privileged containers, hostPath mounts and wildcard bindings alongside
 credential, Pod/mount and network evidence; missing coverage remains incomplete.
-Its manual CW-S09 controls remain outside the two existing helper contracts;
-their fixture results do not establish admission or network-policy enforcement.
+For supplied Pod JSON, the [declared host-access reviewer](references/pod-security-evidence.md)
+checks privileged containers, hostPath declarations, host namespaces and host-process
+fields with identity/time bounds. Its qualified result does not establish security,
+admission or NetworkPolicy enforcement. Other CW-S09 controls remain manual.
 
 ## Examples
 
@@ -90,6 +92,7 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Declared Pod host-access input, replay and limits](references/pod-security-evidence.md)
 - [Workload security, mounts and network boundaries](references/workload-security.md)
 - [Operator details and evidence boundaries](references/operator-notes.md)
 - [Primary reference 1](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)

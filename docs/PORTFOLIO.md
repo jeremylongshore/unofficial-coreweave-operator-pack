@@ -366,3 +366,29 @@ entrypoint retirements in total. The retained helpers and 12 eval specifications
 are unchanged; their passing cases do not cover the moved manual controls. No
 account call, billable action, release, package publication or marketplace mirror
 write is part of this change.
+
+
+## 2026-12-01: implement bounded Pod-field review within RBAC
+
+CW-S19-POD-EVIDENCE extends the retained access operator after
+CW-PORTFOLIO-SEC-PERF-1; it does not restore a standalone security-basics skill.
+The [input contract](../skills/coreweave-enterprise-rbac/references/pod-security-evidence.md)
+and skill blueprint identify the finite fields, evidence bounds and open work.
+Native supplied Pod identity/time/completeness and declared privileged/host-access
+fields now have an original offline reviewer and 47 synthetic expectations.
+Model/runtime/live enforcement, complete tenant isolation, the broader access
+matrix and original eight-outcome/design/release obligations remain open.
+
+The existing role/binding and identity helper code, three original RBAC eval
+criteria and 59 original case semantics are preserved. All other 11 eval specs,
+three agents, canonical shared policies and historical receipt remain unchanged.
+The new criterion/prompts are specifications, not behavioral passes. Isolated
+CLI tests exercise source pointers, replay freshness, malformed input and denied
+process/network/embedded-file effects without a real account or private corpus.
+
+This adds one reviewer within an existing skill: inventory stays 12 skills and
+12 eval packages, with twelve offline reviewer commands across nine workflows.
+No credential, grant, resource creation, automatic policy correction, release,
+package-version change or marketplace mirror update is authorized. Validation
+receipts and exact source/fixture digests belong in `.cache/` and the PR; issue
+#32 stays open for acceptance beyond the observed finite contract.
