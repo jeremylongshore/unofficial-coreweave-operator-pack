@@ -27,21 +27,22 @@ supplies helper results, hashes and timestamps separately. The agent cannot
 invoke skills/helpers, run account commands or widen its existing read scope.
 
 This module preserves the original [CW-S09 design](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/blob/27f506877dd9eb6e7f8f2dea5bfebfd9957c7c57/skills/coreweave-security-basics/docs/BLUEPRINT.md).
-It adds no manifest scanner, admission test, network probe, grant or credential
-operation. The existing access/identity helper fixtures cover their documented
-inputs; they do not pass the broader workload-security criteria below.
+The [bounded Pod-field reviewer](pod-security-evidence.md) now checks declared
+privileged/host-access fields in supplied native Pod JSON. Access/identity checks
+retain their existing contracts. No admission test, network probe, grant or
+credential operation is added; broader workload-security acceptance remains open.
 
 ## Review controls
 
-All controls are P0 manual review requirements owned by the authorized operator;
-their wider acceptance is pending. Record findings and source pointers separately
+All controls are P0 requirements owned by the authorized operator. Finite offline
+Pod-field checks support the review; wider manual/model/live acceptance is pending. Record findings and source pointers separately
 from inferred impact and proposed remediation.
 
 | Control / requirement | Review and refusal boundary | Verification method / status |
 | --- | --- | --- |
 | CTRL-CW-S09-1 / REQ-CW-S09-1 | Record resource identity, timestamps, source and completeness. An absent object or field is unknown, never a secure verdict. | TEST-CW-S09-1: complete/missing/stale evidence review; broader acceptance not run |
 | CTRL-CW-S09-2 / REQ-CW-S09-2 | Trace the actual subject, credential audience, Role/ClusterRole, binding and workload service account to each proposed action. Keep organization/token permissions separate from Kubernetes authorization. | TEST-CW-S09-2: review the privilege path and minimal proposed correction; existing helper limits still apply |
-| CTRL-CW-S09-3 / REQ-CW-S09-3 | Inspect privileged containers, hostPath mounts and wildcard bindings explicitly. Review init/ephemeral containers where applicable, host namespaces, capabilities, service-account token mounting and referenced Secrets/PVCs. An incomplete view cannot establish isolation. | TEST-CW-S09-3: each named negative requires its own evidence; no new automated detection is claimed |
+| CTRL-CW-S09-3 / REQ-CW-S09-3 | Inspect privileged containers, hostPath mounts and wildcard bindings explicitly. Review init/ephemeral containers where applicable, host namespaces, capabilities, service-account token mounting and referenced Secrets/PVCs. An incomplete view cannot establish isolation. | TEST-CW-S09-3: declared Pod privileged/host fields have finite fixture coverage; wildcard/path/enforcement acceptance still needs its own evidence |
 | CTRL-CW-S09-4 / REQ-CW-S09-4 | Describe disruption and recovery before proposing tighter RBAC, admission, credential or network policies. Hold execution for the relevant owner and an approved staging allowed/denied test. | TEST-CW-S09-4: proposed changes and effects reviewed; no policy application or live test here |
 | CTRL-CW-S09-5 / REQ-CW-S09-5 | Use this installed reference and the helper's actual input contract. A tool declaration or review report cannot expand caller permissions. | TEST-CW-S09-5: local references/package checks; runtime enforcement remains unverified |
 

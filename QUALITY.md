@@ -8,10 +8,11 @@ Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWea
 
 The current inventory is 12 skills after fourteen documented standalone-entrypoint
 retirements/consolidations. Workload-security guidance now belongs to RBAC review,
-and experiment planning belongs to inference/training preflight. These references
-do not add a scanner, benchmark, performance verdict or new helper coverage. The
-access reviewer drops one retired preload; its tools, model and permission limits
-are unchanged. Data-flow/retention and migration/recovery guidance
+and experiment planning belongs to inference/training preflight. A bounded Pod
+reviewer now checks declared privileged/host-access fields in supplied JSON;
+broader privilege paths and policy enforcement remain unproved. Performance
+planning remains manual, without a benchmark or measured verdict. All restricted
+agents retain their existing tools, models and permission limits. Data-flow/retention and migration/recovery guidance
 now lives in model staging and inference/training references. These manual checks
 do not expand the retained helper eval contracts. Production, deployment and environment checks are now
 part of inference/training promotion preflight, under their existing cost gates.
@@ -22,7 +23,8 @@ or tested by that reference. Identity/credential review
 now belongs to the retained RBAC operator, with a new offline helper and fixtures. Useful staging and smoke-test checks
 are part of inference preflight; capacity review is part of GPU cost review. See
 [the portfolio decision](docs/PORTFOLIO.md). All 11 original eval packages are retained, with a twelfth added for
-observability telemetry review. The original helpers/specs remain unchanged.
+observability telemetry review. Original helpers and existing criterion/case semantics are preserved; the RBAC
+specification gains the bounded Pod-field contract.
 The new reviewer checks supplied query coverage; it does not establish hardware
 health, deeper measurement-cache freshness or alert delivery. The dated results below and `offline-results.json` describe the earlier
 26-skill snapshot; they are preserved as historical evidence. Current validation
@@ -53,12 +55,12 @@ Diagnostic regressions cover RDMA resource defaulting and per-container separati
 
 ## Current coverage that remains open
 
-All 12 retained operators have their existing eval packages. Supporting manual
-CW-S09 workload-security and CW-S13 performance controls remain outside those
-helper contracts. Privileged/hostPath manifest detection, network enforcement,
-experiment comparability and measured performance are not established by this
-consolidation. All 12 retained skill blueprints have proposed acceptance criteria
-that exceed the observed offline coverage; moved requirements remain open.
+All 12 retained operators have eval packages. CW-S09 declared Pod privileged,
+hostPath, host-namespace and host-process fields now have bounded offline checks.
+The remaining security and CW-S13 performance controls exceed those helper
+contracts. Network/admission enforcement, full privilege paths, experiment
+comparability and measured performance are not established by this addition.
+All 12 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage; moved requirements remain open.
 
 No live CoreWeave account, GPU workload, model upload, capacity reservation, billing invoice, recovery or real deployment was exercised. No paid model evaluation, trigger-quality measurement, baseline value comparison, model variance result, production certification, endorsement or partnership is claimed. Plugin agents were checked statically; their skill preloads and tool restrictions still need runtime verification in the deployment environment.
 

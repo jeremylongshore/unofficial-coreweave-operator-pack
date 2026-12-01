@@ -39,7 +39,10 @@ HELPERS = {
     "observability": "review-telemetry.py",
 }
 EXTRA_HELPERS = {
-    "enterprise-rbac": [("review-identity.py", "identity-cases.json")],
+    "enterprise-rbac": [
+        ("review-identity.py", "identity-cases.json"),
+        ("review-pod-security.py", "pod-security-cases.json"),
+    ],
     "incident-runbook": [("review-triage.py", "triage-cases.json")],
 }
 FLAGSHIPS = {
