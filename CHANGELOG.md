@@ -7,6 +7,9 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Added
 
+- Offline Pod/container failure triage inside the incident operator, with scoped
+  native evidence, host/CUDA memory distinctions and negative fixture/eval cases.
+
 - Offline identity/credential review in the RBAC operator, with scoped supplied
   authentication/access decisions, negative fixtures and eval cases.
 
@@ -17,9 +20,13 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Removed
 
+- Consolidated common-errors and debug-bundle into incident triage and support
+  evidence, preserving CW-S07/CW-S08 requirements and explicit acceptance limits.
+  Current inventory: 19 skills and 11 eval packages.
+
 - Consolidated generic SDK-patterns into inference client/collection review,
   preserving CW-S04 requirements and documenting unexecuted adapter acceptance.
-  Current inventory: 21 skills and 11 eval packages.
+  Inventory at that step: 21 skills and 11 eval packages.
 
 - Consolidated the standalone install/auth guide into the RBAC access-boundary
   operator. Inventory at that step: 22 skills and 11 eval packages.

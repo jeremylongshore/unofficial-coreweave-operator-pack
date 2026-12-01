@@ -3,7 +3,7 @@
 [![CI](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**21 skills for GPU operations, evidence review and bounded provisioning workflows.**
+**19 skills for GPU operations, evidence review and bounded provisioning workflows.**
 Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWeave, Inc.
 The stable pack name is `coreweave-pack`. This community implementation is MIT licensed.
 
@@ -22,7 +22,7 @@ code alone does not authorize hardware recovery. Missing evidence remains unknow
 The three original diagnostic helpers remain available for raw logs and cost rows.
 Eight reviewed workflows cover inference, DDP training, access, CI, incidents,
 Terraform plans, CAIOS transfers and workload/GPU health. Access has separate
-identity/credential and role/binding helpers: nine offline reviewer commands in total. Three read-only plugin
+identity/credential and role/binding helpers: ten offline reviewer commands in total. Three read-only plugin
 agents preload the relevant skills to review supplied findings; their execution
 permissions remain restricted. Direct skill use works without agent orchestration.
 
@@ -46,17 +46,15 @@ was used to validate this pack.
 | [coreweave-caios-stage-model](skills/coreweave-caios-stage-model/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-ci-integration](skills/coreweave-ci-integration/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-cks-provisioning](skills/coreweave-cks-provisioning/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
-| [coreweave-common-errors](skills/coreweave-common-errors/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-core-workflow-a](skills/coreweave-core-workflow-a/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-core-workflow-b](skills/coreweave-core-workflow-b/SKILL.md) | Creates billable resources; confirmation required | Fixture reviewer |
 | [coreweave-data-handling](skills/coreweave-data-handling/SKILL.md) | Read-only review | Static guide checks |
-| [coreweave-debug-bundle](skills/coreweave-debug-bundle/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-deploy-integration](skills/coreweave-deploy-integration/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-enterprise-rbac](skills/coreweave-enterprise-rbac/SKILL.md) | Read-only review | Identity and role/binding fixture reviewers |
 | [coreweave-fabric-diagnostics](skills/coreweave-fabric-diagnostics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-cost-leak-hunter](skills/coreweave-gpu-cost-leak-hunter/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
 | [coreweave-gpu-node-forensics](skills/coreweave-gpu-node-forensics/SKILL.md) | Read-only review | Diagnostic self-tests + regressions |
-| [coreweave-incident-runbook](skills/coreweave-incident-runbook/SKILL.md) | Read-only review | Fixture reviewer |
+| [coreweave-incident-runbook](skills/coreweave-incident-runbook/SKILL.md) | Read-only review | Pod triage and timeline/recovery fixture reviewers |
 | [coreweave-multi-env-setup](skills/coreweave-multi-env-setup/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-observability](skills/coreweave-observability/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-performance-tuning](skills/coreweave-performance-tuning/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
@@ -69,7 +67,8 @@ The hello-world and local-dev tutorial slots are folded into inference preflight
 references. Cost-tuning guidance is part of GPU usage/cost review. Installation/authentication
 guidance is part of the RBAC access-boundary operator, with offline credential and
 authorization evidence checks. Generic SDK-patterns guidance is retained in
-inference client/collection review rather than a separate skill. See the
+inference client/collection review rather than a separate skill. Common-errors and
+debug-bundle are consolidated into incident Pod triage and support evidence. See the
 [portfolio decisions and migration destinations](docs/PORTFOLIO.md).
 
 The public CI title remains **UNOFFICIAL CI INTEGRATION FOR COREWEAVE**; its stable
