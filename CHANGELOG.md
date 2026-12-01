@@ -17,8 +17,12 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Removed
 
+- Consolidated generic SDK-patterns into inference client/collection review,
+  preserving CW-S04 requirements and documenting unexecuted adapter acceptance.
+  Current inventory: 21 skills and 11 eval packages.
+
 - Consolidated the standalone install/auth guide into the RBAC access-boundary
-  operator. Current inventory: 22 skills and 11 eval packages.
+  operator. Inventory at that step: 22 skills and 11 eval packages.
 
 - Consolidated local-dev-loop into inference preflight and cost-tuning into the
   GPU usage/cost operator. Preserved useful review material, corrected agent

@@ -3,7 +3,7 @@
 [![CI](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**22 skills for GPU operations, evidence review and bounded provisioning workflows.**
+**21 skills for GPU operations, evidence review and bounded provisioning workflows.**
 Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWeave, Inc.
 The stable pack name is `coreweave-pack`. This community implementation is MIT licensed.
 
@@ -61,7 +61,6 @@ was used to validate this pack.
 | [coreweave-observability](skills/coreweave-observability/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-performance-tuning](skills/coreweave-performance-tuning/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-prod-checklist](skills/coreweave-prod-checklist/SKILL.md) | Read-only review | Static guide checks |
-| [coreweave-sdk-patterns](skills/coreweave-sdk-patterns/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-security-basics](skills/coreweave-security-basics/SKILL.md) | Read-only review | Static guide checks |
 | [coreweave-upgrade-migration](skills/coreweave-upgrade-migration/SKILL.md) | Creates billable resources; confirmation required | Static guide checks |
 | [coreweave-workload-health](skills/coreweave-workload-health/SKILL.md) | Read-only review | Fixture reviewer |
@@ -69,7 +68,8 @@ was used to validate this pack.
 The hello-world and local-dev tutorial slots are folded into inference preflight
 references. Cost-tuning guidance is part of GPU usage/cost review. Installation/authentication
 guidance is part of the RBAC access-boundary operator, with offline credential and
-authorization evidence checks. See the
+authorization evidence checks. Generic SDK-patterns guidance is retained in
+inference client/collection review rather than a separate skill. See the
 [portfolio decisions and migration destinations](docs/PORTFOLIO.md).
 
 The public CI title remains **UNOFFICIAL CI INTEGRATION FOR COREWEAVE**; its stable

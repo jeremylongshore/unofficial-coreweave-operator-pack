@@ -138,7 +138,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
 
-## coreweave-sdk-patterns
+## coreweave-sdk-patterns (retired 2026-12-01; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration

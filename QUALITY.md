@@ -6,8 +6,10 @@ Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWea
 
 ## Current portfolio — 2026-12-01
 
-The current inventory is 22 skills after retiring hello-world, local-dev-loop,
-cost-tuning and install-auth as standalone entrypoints. Identity/credential review
+The current inventory is 21 skills after retiring hello-world, local-dev-loop,
+cost-tuning, install-auth and SDK-patterns as standalone entrypoints. Client and
+collection guidance is retained in inference preflight; no adapter is implemented
+or tested by that reference. Identity/credential review
 now belongs to the retained RBAC operator, with a new offline helper and fixtures. Useful staging and smoke-test checks
 are part of inference preflight; capacity review is part of GPU cost review. See
 [the portfolio decision](docs/PORTFOLIO.md). The 11 executable eval packages are
@@ -40,7 +42,7 @@ Diagnostic regressions cover RDMA resource defaulting and per-container separati
 
 ## Current coverage that remains open
 
-The 11 retained guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 22 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
+The 10 retained guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 21 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage.
 
 No live CoreWeave account, GPU workload, model upload, capacity reservation, billing invoice, recovery or real deployment was exercised. No paid model evaluation, trigger-quality measurement, baseline value comparison, model variance result, production certification, endorsement or partnership is claimed. Plugin agents were checked statically; their skill preloads and tool restrictions still need runtime verification in the deployment environment.
 
