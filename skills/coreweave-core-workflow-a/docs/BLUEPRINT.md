@@ -92,3 +92,14 @@ the immutable original design and distinguishes review expectations from tests.
 No adapter, new helper, tool permission or behavioral acceptance is added. The
 existing inference helper and eval specification remain unchanged; their fixture
 results do not establish HTTP retry, pagination or real-client behavior.
+
+## Supporting promotion review — 2026-12-01
+
+The [promotion reference](../references/promotion-review.md) consolidates the
+CW-S10/CW-S12/CW-S15 production, deployment and environment guides into this
+existing launch outcome. It preserves their requirements and immutable designs,
+exact artifact/target/evidence bindings, environment separation, cost approval,
+manager ownership and bounded recovery rules. Training retains its own installed
+preflight material. No executor, receipt aggregator, helper or new permission is
+added. Existing scripts/eval specs remain unchanged; their passing fixtures do
+not prove these manual controls or the retired guides' model/runtime/live criteria.

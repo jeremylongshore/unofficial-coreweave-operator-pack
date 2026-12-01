@@ -55,6 +55,11 @@ Select the actual interface and generated schema, bound deadlines and retries,
 and preserve incomplete collection or uncertain write outcomes. This reference
 does not add an adapter or extend the offline helper's acceptance coverage.
 
+For promotion, use the [release evidence and environment review](references/promotion-review.md).
+Bind results to the exact revision and target, preserve separate environment
+identities, and hold failed or unproved critical gates. This review neither
+authorizes deployment nor replaces the cost gate or workload acceptance.
+
 ## Examples
 
 Set `CW_CONTEXT` and `CW_NAMESPACE` from the approved access request. Set each referenced resource variable to the exact owner-selected resource, not a wildcard or the first matching Pod.
@@ -89,6 +94,7 @@ These are operator examples, not commands run by this package’s offline tests.
 
 - [Operator details and evidence boundaries](references/operator-notes.md)
 - [Inference client and collection review](references/client-boundaries.md)
+- [Promotion evidence, environments and rollback](references/promotion-review.md)
 - [Primary reference 1](https://docs.coreweave.com/products/cks/clusters/scheduling/workload-scheduling)
 - [Primary reference 2](https://docs.coreweave.com/products/cks/deploy-model)
 - [Primary reference 3](https://docs.coreweave.com/products/inference/scaling)

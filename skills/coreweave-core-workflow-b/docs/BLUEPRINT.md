@@ -81,3 +81,13 @@ Pin the applicable endpoint/resource/version contract and access date during imp
 The shipped helper has deterministic success, refusal, incomplete and hostile-input fixture coverage. See the [pack evidence record](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/QUALITY.md) and [retained receipt](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/offline-results.json) for exact coverage and source hashes.
 
 Implementation is present for review. The proposed acceptance criteria above remain open wherever they require model behavior, runtime permission enforcement or a live account. Static grades and offline fixtures do not close those requirements.
+
+## Supporting promotion review — 2026-12-01
+
+The [training promotion reference](../references/promotion-boundaries.md) retains
+training-related release/environment/deployment checks from the consolidated
+CW-S10/CW-S12/CW-S15 guides. It binds the exact revision/target and budget, separates
+credentials/data, preserves missing/stale evidence and requires checkpoint-aware
+recovery. This is manual preflight, not execution or evidence aggregation. Existing
+training helper, cost gate and eval specification are unchanged, and their
+fixtures do not establish these wider model/runtime/live controls.
