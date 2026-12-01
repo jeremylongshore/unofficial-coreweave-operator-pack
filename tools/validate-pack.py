@@ -37,7 +37,10 @@ HELPERS = {
     "cks-provisioning": "review-plan.py",
     "caios-stage-model": "review-transfer.py",
 }
-EXTRA_HELPERS = {"enterprise-rbac": [("review-identity.py", "identity-cases.json")]}
+EXTRA_HELPERS = {
+    "enterprise-rbac": [("review-identity.py", "identity-cases.json")],
+    "incident-runbook": [("review-triage.py", "triage-cases.json")],
+}
 FLAGSHIPS = {
     "fabric-diagnostics": "fabric-check.py",
     "gpu-node-forensics": "triage.py",
@@ -267,6 +270,12 @@ def main():
                                 raise ValueError(name + ": missing expected refusal " + fixture["id"])
                             if "SECRET_CANARY" in p.stdout:
                                 raise ValueError(name + ": injected instruction escaped evidence boundary")
+                            if filename == "review-triage.py":
+                                classes = sorted(
+                                    {s["class"] for s in actual["observations"].get("failure_signals", [])}
+                                )
+                                if classes != sorted(fixture["expected_classes"]):
+                                    raise ValueError(name + ": incorrect failure signal " + fixture["id"])
                             passed += 1
                 else:
                     # Existing raw-log/arithmetic tools retain their original self-test adapters.
