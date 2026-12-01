@@ -47,7 +47,7 @@ FLAGSHIPS = {
     "gpu-node-forensics": "triage.py",
     "gpu-cost-leak-hunter": "rank-and-report.py",
 }
-EXPECTED_SKILL_COUNT = 16
+EXPECTED_SKILL_COUNT = 14
 RETIRED_SKILLS = {
     "coreweave-hello-world",
     "coreweave-local-dev-loop",
@@ -59,6 +59,8 @@ RETIRED_SKILLS = {
     "coreweave-prod-checklist",
     "coreweave-deploy-integration",
     "coreweave-multi-env-setup",
+    "coreweave-data-handling",
+    "coreweave-upgrade-migration",
 }
 
 

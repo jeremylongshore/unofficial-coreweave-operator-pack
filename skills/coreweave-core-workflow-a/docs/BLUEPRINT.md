@@ -103,3 +103,15 @@ manager ownership and bounded recovery rules. Training retains its own installed
 preflight material. No executor, receipt aggregator, helper or new permission is
 added. Existing scripts/eval specs remain unchanged; their passing fixtures do
 not prove these manual controls or the retired guides' model/runtime/live criteria.
+
+
+## Consolidated data and migration review — 2026-12-01
+
+Supporting manual review now belongs to this operator rather than generic
+standalone data-handling or upgrade-migration entrypoints. The installed local
+references preserve the relevant CW-S18/CW-S11 requirements, explicit scope,
+unknown evidence and cost/recovery boundaries. Original designs remain in Git.
+No new command, permission, parser or execution path is introduced; this does
+not expand the existing helper/eval contract or pass the migrated criteria.
+Model/runtime/live acceptance and the original checkpoint/storage implementation
+requirements remain open.

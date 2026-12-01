@@ -91,3 +91,15 @@ credentials/data, preserves missing/stale evidence and requires checkpoint-aware
 recovery. This is manual preflight, not execution or evidence aggregation. Existing
 training helper, cost gate and eval specification are unchanged, and their
 fixtures do not establish these wider model/runtime/live controls.
+
+
+## Consolidated data and migration review — 2026-12-01
+
+Supporting manual review now belongs to this operator rather than generic
+standalone data-handling or upgrade-migration entrypoints. The installed local
+references preserve the relevant CW-S18/CW-S11 requirements, explicit scope,
+unknown evidence and cost/recovery boundaries. Original designs remain in Git.
+No new command, permission, parser or execution path is introduced; this does
+not expand the existing helper/eval contract or pass the migrated criteria.
+Model/runtime/live acceptance and the original checkpoint/storage implementation
+requirements remain open.

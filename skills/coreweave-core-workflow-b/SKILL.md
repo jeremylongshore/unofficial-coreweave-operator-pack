@@ -96,6 +96,9 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Training data and checkpoint boundaries](references/checkpoint-data-boundaries.md)
+- [Runtime and checkpoint migration review](references/migration-review.md)
+
 - [Operator details and evidence boundaries](references/operator-notes.md)
 - [Promotion, environment and checkpoint boundaries](references/promotion-boundaries.md)
 - [Primary reference 1](https://docs.coreweave.com/products/cks/clusters/scheduling/workload-scheduling)

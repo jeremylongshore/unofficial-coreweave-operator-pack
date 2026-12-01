@@ -64,6 +64,8 @@ A JSON report with status, findings, observations, input SHA-256 and evidence bo
 
 ## Resources
 
+- [Artifact identity, data flow and retention review](references/artifact-boundaries.md)
+
 - [Primary platform reference](https://docs.coreweave.com/products/storage/object-storage/using-object-storage/manage-objects)
 - [CoreWeave official skills](https://github.com/coreweave/skills) for vendor-maintained workflows.
 
