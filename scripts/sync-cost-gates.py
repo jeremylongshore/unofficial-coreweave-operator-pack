@@ -10,9 +10,7 @@ BILLABLE = (
     "core-workflow-a",
     "core-workflow-b",
     "ci-integration",
-    "deploy-integration",
     "upgrade-migration",
-    "multi-env-setup",
     "performance-tuning",
     "cks-provisioning",
     "caios-stage-model",
@@ -23,6 +21,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    missing = [name for name in BILLABLE if not (ROOT / "skills" / ("coreweave-" + name) / "SKILL.md").is_file()]
+    if missing:
+        for name in missing:
+            print("MISSING SKILL:", "coreweave-" + name)
+        return 1  # Validate the whole registry before writing any copy.
     failed = []
     for name in BILLABLE:
         skill = ROOT / "skills" / ("coreweave-" + name)

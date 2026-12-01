@@ -1,7 +1,7 @@
 {
   "name": "@intentsolutionsio/coreweave-pack",
   "version": "1.0.7",
-  "description": "Community CoreWeave GPU operations pack (19 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
+  "description": "Community CoreWeave GPU operations pack (16 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
   "main": "README.md",
   "type": "module",
   "files": [

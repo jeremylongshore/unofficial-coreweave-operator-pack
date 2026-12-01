@@ -161,3 +161,38 @@ concrete missing GPU operating outcome with distinct inputs, output and negative
 acceptance that the maintained incident operator cannot cover. Incident #30
 remains open independently; original scope/design requirements and marketplace
 integration are not completed by this decision.
+
+## 2026-12-01: consolidate workload promotion phases
+
+This decision leaves 16 maintained skills and 11 eval packages. Production-checklist,
+deploy-integration and multi-env-setup describe phases of an existing workload
+launch/release, not separate GPU operations. None has a dedicated eval. Retain
+the useful checks where the operator chooses and accepts the workload change.
+
+| Retired entrypoint | Maintained destination | Issue |
+| --- | --- | --- |
+| `coreweave-prod-checklist` | [Inference promotion evidence](../skills/coreweave-core-workflow-a/references/promotion-review.md) and [training preflight](../skills/coreweave-core-workflow-b/references/promotion-boundaries.md) | [#23](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/23) |
+| `coreweave-deploy-integration` | The same promotion references: exact rendered artifacts, manager/ownership, capacity/surge, workload acceptance and recovery | [#25](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/25) |
+| `coreweave-multi-env-setup` | The same promotion references: explicit environment/identity/data/budget matrix, no default fallback and no production-credential reuse in staging | [#28](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/28) |
+
+CW-S10/CW-S12/CW-S15 requirement traces and immutable original designs remain in
+the inference reference. Training has self-contained installed preflight material.
+These are manual review rules, not a new executor, evidence aggregator or
+isolation controller. A stale or wrong-revision result, failed critical gate,
+wrong target, missing owner or unapproved cost cannot satisfy review. Original
+model/runtime/live acceptance is NOT RUN, not inherited from another eval.
+
+All retained helper bytes, all 11 eval specs and three agents are unchanged.
+Only the two exact duplicate shared cost helpers/policy copies inside the retired
+billable guides are removed. The canonical shared gate and all seven retained
+billable-skill copies remain unchanged. The cost-copy registry drops the retired
+entries and now fails before writing when a registered SKILL.md is absent; it
+must not silently recreate a partial retired directory. No forwarding skills or
+replacement tutorial slots are added; the dated receipt remains historical.
+
+Close #23/#25/#28 as retired/consolidated only after the focused PR and final main
+CI pass. Reopen for a concrete missing GPU operating outcome with distinct inputs,
+output and negative acceptance that the maintained workflows cannot cover.
+Inference #18, training #19 and CI #33 remain open independently. Original scope,
+per-skill design/implementation and marketplace integration are not completed
+by this decision. No account/provider, release, publish or mirror action occurs.

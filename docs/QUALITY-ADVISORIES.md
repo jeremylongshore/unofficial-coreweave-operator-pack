@@ -64,7 +64,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
 
-## coreweave-deploy-integration
+## coreweave-deploy-integration (retired 2026-12-01; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
@@ -118,7 +118,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
 
-## coreweave-multi-env-setup
+## coreweave-multi-env-setup (retired 2026-12-01; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
@@ -133,7 +133,7 @@ others identify opportunities to deepen guides or tighten declared tools.
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration
 
-## coreweave-prod-checklist
+## coreweave-prod-checklist (retired 2026-12-01; historical findings)
 
 - [frontmatter] Missing conditional field: 'argument-hint' (relevant for this skill's configuration)
 - [tier2:allowed-tools-accuracy] Tool 'Grep' is declared in allowed-tools but never referenced in the skill body — over-permissive or stale declaration

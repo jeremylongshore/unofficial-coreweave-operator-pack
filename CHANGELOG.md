@@ -20,9 +20,14 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Removed
 
+- Consolidated production-checklist, deploy-integration and multi-env-setup into
+  inference/training promotion preflight. Retained cost gates and requirement
+  traces; removed two duplicate cost-helper/policy copies with the retired guides.
+  Current inventory: 16 skills and 11 eval packages.
+
 - Consolidated common-errors and debug-bundle into incident triage and support
   evidence, preserving CW-S07/CW-S08 requirements and explicit acceptance limits.
-  Current inventory: 19 skills and 11 eval packages.
+  Inventory at that step: 19 skills and 11 eval packages.
 
 - Consolidated generic SDK-patterns into inference client/collection review,
   preserving CW-S04 requirements and documenting unexecuted adapter acceptance.
@@ -40,6 +45,9 @@ and plugin display versions are separate; this log does not declare an npm relea
   The pack gate rejects reintroducing that retired entrypoint.
 
 ### Changed
+
+- Cost-copy synchronization now rejects a missing registered skill before any
+  write, preventing stale entries from recreating partial retired directories.
 
 - CI action pins and time limits, documented local setup, and working-tree secret scanning.
 - Ignore rules for local credentials, Terraform state and private evidence.
