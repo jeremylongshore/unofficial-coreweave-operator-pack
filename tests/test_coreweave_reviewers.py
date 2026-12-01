@@ -29,6 +29,10 @@ CASES.extend(
     ("enterprise-rbac", "review-identity.py", case)
     for case in json.loads((SKILLS / "coreweave-enterprise-rbac/tests/fixtures/identity-cases.json").read_text())
 )
+CASES.extend(
+    ("incident-runbook", "review-triage.py", case)
+    for case in json.loads((SKILLS / "coreweave-incident-runbook/tests/fixtures/triage-cases.json").read_text())
+)
 
 
 @pytest.mark.parametrize("slug,filename,case", CASES, ids=[s + "-" + c["id"] for s, _, c in CASES])
@@ -54,6 +58,15 @@ def test_shipped_evidence_contract(slug, filename, case, tmp_path):
     assert proc.returncode == {"reviewed": 0, "blocked": 2, "incomplete": 3}[result["status"]]
     assert "SECRET_CANARY" not in proc.stdout + proc.stderr
     assert not proc.stderr
+    if filename == "review-triage.py":
+        assert sorted({s["class"] for s in result["observations"].get("failure_signals", [])}) == sorted(
+            case["expected_classes"]
+        )
+        for private in ("fixture-pod", "fixture-uid", "fixture-container"):
+            assert private not in proc.stdout
+        assert result["observations"].get("root_cause", "unknown") == "unknown"
+        assert result["observations"].get("workload_health", "not established") == "not established"
+        assert result["observations"].get("recovery_authorized", False) is False
     if filename == "review-identity.py":
         assert "fixture-operator" not in proc.stdout
         assert "fixture-credential-record" not in proc.stdout
@@ -70,7 +83,10 @@ def test_shipped_evidence_contract(slug, filename, case, tmp_path):
             assert "minimum_permission_request" not in result["observations"]
 
 
-@pytest.mark.parametrize("slug,filename", [*HELPERS.items(), ("enterprise-rbac", "review-identity.py")])
+@pytest.mark.parametrize(
+    "slug,filename",
+    [*HELPERS.items(), ("enterprise-rbac", "review-identity.py"), ("incident-runbook", "review-triage.py")],
+)
 def test_malformed_evidence_is_not_a_success(slug, filename, tmp_path):
     data = tmp_path / "bad.json"
     data.write_text('{"schema":"secret-canary","schema":null}')

@@ -24,7 +24,7 @@ unrelated work, compare local/remote state, and preserve dirty trees, stashes an
 unfinished branches. Resolve release-relevant approved PRs and security fixes
 before presenting a candidate. Unknown remote state is inconclusive.
 
-The current source snapshot has 21 skills and 11 eval packages, after five
+The current source snapshot has 19 skills and 11 eval packages, after seven
 documented consolidations. This count is not approval of every retained slot or
 the final v2 portfolio. Reconcile the older eight-operator proposal and the
 later five-upgrade/three-gap scope with the owner before declaring scope locked.

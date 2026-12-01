@@ -128,3 +128,36 @@ and negative acceptance that the maintained inference workflow cannot cover.
 The inference acceptance issue remains open independently. The older portfolio
 scope decision, remaining per-skill designs/implementation and marketplace
 integration are not resolved by this consolidation.
+
+## 2026-12-01: consolidate error routing and support evidence into incidents
+
+This decision leaves 19 maintained skills and 11 eval packages. Error routing
+and a scoped escalation packet are existing incident outcomes. Common-errors and
+debug-bundle added generic entrypoints without helpers or dedicated evals;
+keeping useful material in the incident workflow avoids parallel acceptance tracks.
+
+| Retired entrypoint | Maintained destination | Issue |
+| --- | --- | --- |
+| `coreweave-common-errors` | [Pod failure evidence](../skills/coreweave-incident-runbook/references/pod-triage.md), original offline triage helper and fixtures | [#20](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/20) |
+| `coreweave-debug-bundle` | [Scoped support packet](../skills/coreweave-incident-runbook/references/support-evidence.md), including manifest, filename/content review, path/symlink boundaries, missing sources, no automatic upload and retention | [#21](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/21) |
+
+CW-S07/CW-S08 requirements and immutable original designs remain traceable. The
+new triage helper distinguishes supported host-memory termination and reported
+CUDA allocation signals, checks Pod/container/attempt/date scope, and preserves
+unknown root cause and health. It never resets, restarts, drains or grants access.
+The original incident timeline/recovery helper is unchanged, and all original
+eval cases/criteria remain. New cases are specifications with deterministic
+fixture evidence, not model judgments. All other eval packages are unchanged.
+
+The support reference is manual review guidance. No archive builder, sanitizer,
+collector or uploader replaces the old guide; its original archive-canary and
+automated path-enforcement acceptance is NOT RUN. A triage pass does not establish
+packet sanitization, recovery or authorization to share evidence. No forwarding
+skills are added. The dated receipt remains historical.
+
+Close #20/#21 as consolidated/retired only after the focused PR merges with
+required checks, preserving destinations and these limits. Reopen either for a
+concrete missing GPU operating outcome with distinct inputs, output and negative
+acceptance that the maintained incident operator cannot cover. Incident #30
+remains open independently; original scope/design requirements and marketplace
+integration are not completed by this decision.
