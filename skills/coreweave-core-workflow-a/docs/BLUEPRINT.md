@@ -81,3 +81,14 @@ Pin the applicable endpoint/resource/version contract and access date during imp
 The shipped helper has deterministic success, refusal, incomplete and hostile-input fixture coverage. See the [pack evidence record](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/QUALITY.md) and [retained receipt](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/offline-results.json) for exact coverage and source hashes.
 
 Implementation is present for review. The proposed acceptance criteria above remain open wherever they require model behavior, runtime permission enforcement or a live account. Static grades and offline fixtures do not close those requirements.
+
+## Supporting client guidance — 2026-12-01
+
+The [client-boundary reference](../references/client-boundaries.md) preserves useful
+CW-S04 requirements from the retired generic SDK-patterns entrypoint. It covers
+interface selection, credential origins, bounded requests, sanitized errors and
+complete collections as part of an inference release review. The reference links
+the immutable original design and distinguishes review expectations from tests.
+No adapter, new helper, tool permission or behavioral acceptance is added. The
+existing inference helper and eval specification remain unchanged; their fixture
+results do not establish HTTP retry, pagination or real-client behavior.
