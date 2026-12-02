@@ -116,3 +116,12 @@ calculator or new permission is added. The existing helper, cost gate and eval
 specification are unchanged; their fixtures do not establish the migrated manual
 controls or model/runtime/live acceptance. Missing baseline/window/quality/cost
 evidence remains incomplete and cannot authorize a performance or savings claim.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

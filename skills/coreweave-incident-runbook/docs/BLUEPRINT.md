@@ -103,3 +103,12 @@ The support-packet reference specifies manual minimization, path/filename/conten
 review and no automatic upload. No archive builder, sanitizer, collector or
 uploader is added; original archive-canary/runtime acceptance remains NOT RUN.
 The retained incident issue remains open for broader acceptance.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

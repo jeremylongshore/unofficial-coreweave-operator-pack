@@ -93,3 +93,12 @@ No new command, permission, parser or execution path is introduced; this does
 not expand the existing helper/eval contract or pass the migrated criteria.
 Model/runtime/live acceptance and the original checkpoint/storage implementation
 requirements remain open.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

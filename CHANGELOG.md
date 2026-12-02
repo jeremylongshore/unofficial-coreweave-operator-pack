@@ -23,6 +23,10 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Added
 
+- Separate requirements and architecture records for the nine retained operators
+  that lacked them. All 12 skills now have PRD/ARD pairs, with existing requirement
+  IDs, actual helper/fixture boundaries and unproved acceptance kept explicit.
+
 - Offline GPU telemetry coverage reviewer with native range responses, paired
   source timestamps, collector state, unit/identity boundaries, fixtures and eval
   spec. Inventory at that step: 16 skills with 12 eval packages.
