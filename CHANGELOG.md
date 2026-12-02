@@ -13,6 +13,10 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Fixed
 
+- Training rank review compares the declared world size with the supplied worker
+  count before allocating an expected rank list, so a tiny inconsistent input
+  cannot request an allocation proportional to an enormous declared world.
+
 - Evidence reviewers reject non-finite JSON constants and floating-point overflow
   with a structured blocked report, including values in unused fields. Invalid
   inference GPU limits no longer escape through JSON rendering as a traceback;
