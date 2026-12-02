@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from review_common import Report, instant, pairs
+from review_common import Report, instant, pairs, read_input
 
 
 def mapping(value):
@@ -387,10 +387,7 @@ def main():
     args = parser.parse_args()
     report = Report()
     try:
-        with args.input.open("rb") as source:
-            raw = source.read(4_000_001)
-        if len(raw) > 4_000_000:
-            raise ValueError("input too large")
+        raw = read_input(args.input)
         data = json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant)
         if mapping(data).get("schema") != "coreweave-evidence/v1":
             raise ValueError("unsupported schema")
