@@ -88,14 +88,34 @@ operator value; there is no per-skill usage ranking supporting a “most-used”
 
 ## Install
 
-In Claude Code, from the Tons of Skills marketplace (it mirrors this repository):
+To use the current standalone source, clone this public repository and inspect
+the checked-out revision and its CI result before loading it:
+
+```bash
+git clone --filter=blob:none https://github.com/jeremylongshore/unofficial-coreweave-operator-pack.git
+cd unofficial-coreweave-operator-pack
+git rev-parse HEAD
+claude plugin validate .
+claude --plugin-dir .
+```
+
+The last command loads this plugin for that Claude Code session; it does not
+install it permanently. Use it only after reviewing the source. Claude Code
+documents this [local development loading path](https://code.claude.com/docs/en/plugins/create).
+Manifest validation is separate from model behavior, agent permission enforcement
+and live account compatibility. Loading a plugin is not authorization for a
+billable operation.
+
+The Tons of Skills marketplace also carries a reviewed mirror:
 
 ```bash
 /plugin marketplace add jeremylongshore/claude-code-plugins
 /plugin install coreweave-pack@claude-code-plugins-plus
 ```
 
-This repository is the source of truth; the marketplace copy is synced from it.
+That mirror can lag the standalone source until its separate intake review is
+complete. It does not establish which source revision is installed. This
+repository remains the source of truth; marketplace synchronization is separate.
 
 ## Reproduce offline validation
 

@@ -6,7 +6,7 @@ Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWea
 | --- | --- |
 | Document ID / type | CW-RELEASE-AT-PLAN / release plan and acceptance checklist |
 | Owner / decision authority | Jeremy Longshore, maintainer |
-| Date / status | 2026-11-30 / plan only; no release approval or execution |
+| Date / status | 2026-12-02 / preflight in progress; no publication |
 | Source requirement | Bead `claude-k1qr.4`; [integration umbrella #1732](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1732) |
 | Technical authorities | [Pack blueprint](BLUEPRINT.md), [portfolio](PORTFOLIO.md), [development checks](../CONTRIBUTING.md), [evidence limits](../QUALITY.md) |
 
@@ -24,7 +24,7 @@ unrelated work, compare local/remote state, and preserve dirty trees, stashes an
 unfinished branches. Resolve release-relevant approved PRs and security fixes
 before presenting a candidate. Unknown remote state is inconclusive.
 
-The current source snapshot has 14 skills and 12 eval packages, after twelve
+The current source snapshot has 12 skills and 12 eval packages, after fourteen
 documented consolidations. This count is not approval of every retained slot or
 the final v2 portfolio. Reconcile the older eight-operator proposal and the
 later five-upgrade/three-gap scope with the owner before declaring scope locked.
