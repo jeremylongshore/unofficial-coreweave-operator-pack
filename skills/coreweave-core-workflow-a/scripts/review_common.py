@@ -21,6 +21,17 @@ def finite(value):
     return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
 
 
+def finite_json_float(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("nonfinite JSON number")
+    return result
+
+
+def reject_json_constant(_):
+    raise ValueError("nonfinite JSON constant")
+
+
 class Report:
     def __init__(self):
         self.findings = []
@@ -102,7 +113,9 @@ def run(analyze):
     report = Report()
     try:
         raw = read_input(args.input)
-        data = json.loads(raw, object_pairs_hook=pairs)
+        data = json.loads(
+            raw, object_pairs_hook=pairs, parse_constant=reject_json_constant, parse_float=finite_json_float
+        )
         if not isinstance(data, dict) or data.get("schema") != "coreweave-evidence/v1":
             raise ValueError("unsupported schema")
         now = instant(args.as_of) if args.as_of else datetime.now(timezone.utc)

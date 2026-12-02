@@ -13,6 +13,11 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Fixed
 
+- Evidence reviewers reject non-finite JSON constants and floating-point overflow
+  with a structured blocked report, including values in unused fields. Invalid
+  inference GPU limits no longer escape through JSON rendering as a traceback;
+  ordinary finite scientific notation remains supported.
+
 - Package archives include this changelog, and the release checklist reflects the
   12 maintained skills after fourteen documented consolidations.
 
