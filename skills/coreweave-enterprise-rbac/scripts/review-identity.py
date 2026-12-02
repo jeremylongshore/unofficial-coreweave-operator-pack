@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from review_common import Report, instant, pairs, read_input
+from review_common import Report, finite_json_float, instant, pairs, read_input
 
 
 def mapping(value):
@@ -388,7 +388,7 @@ def main():
     report = Report()
     try:
         raw = read_input(args.input)
-        data = json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant)
+        data = json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant, parse_float=finite_json_float)
         if mapping(data).get("schema") != "coreweave-evidence/v1":
             raise ValueError("unsupported schema")
         now = instant(args.as_of) if args.as_of else datetime.now(timezone.utc)

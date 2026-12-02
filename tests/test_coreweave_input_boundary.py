@@ -33,6 +33,47 @@ ENTRIES += [
 COSTS = [ROOT / "shared/review-cost-plan.py"] + sorted(ROOT.glob("skills/*/scripts/review-cost-plan.py"))
 ENTRIES += [(path, None, 2_000_000) for path in COSTS]
 IDS = [str(path.relative_to(ROOT)) for path, _, _ in ENTRIES]
+EVIDENCE_ENTRIES = [(path, cases) for path, cases, _ in ENTRIES if cases]
+
+
+@pytest.mark.parametrize("script,cases", EVIDENCE_ENTRIES)
+@pytest.mark.parametrize("token", ["NaN", "Infinity", "-Infinity", "1e999", "-1e999"])
+def test_nonfinite_json_is_a_structured_refusal_even_in_unused_fields(script, cases, token, tmp_path):
+    data = evidence(script, cases)
+    data["untrusted_text"] = "NUMERIC_SECRET_CANARY"
+    path = tmp_path / "nonfinite.json"
+    path.write_text(json.dumps(data)[:-1] + ', "unused_numeric_field": ' + token + "}")
+    result = invoke(script, cases, path, data)
+    assert result.returncode == 2, result.stdout + result.stderr
+    report = json.loads(result.stdout)
+    assert report["status"] == "blocked"
+    assert "invalid-input" in {finding["code"] for finding in report["findings"]}
+    assert not result.stderr
+    assert "NUMERIC_SECRET_CANARY" not in result.stdout
+
+
+@pytest.mark.parametrize("script,cases", EVIDENCE_ENTRIES)
+def test_finite_scientific_notation_remains_valid_json(script, cases, tmp_path):
+    data = evidence(script, cases)
+    path = tmp_path / "finite.json"
+    path.write_text(json.dumps(data)[:-1] + ', "unused_numeric_field": 1.25e2}')
+    result = invoke(script, cases, path, data)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert json.loads(result.stdout)["status"] == "reviewed"
+    assert not result.stderr
+
+
+@pytest.mark.parametrize("token", ["NaN", "Infinity", "-Infinity", "1e999", "-1e999"])
+def test_inference_nonfinite_gpu_limit_does_not_traceback(token, tmp_path):
+    script = ROOT / "skills/coreweave-core-workflow-a/scripts/review-inference.py"
+    data = evidence(script, "cases.json")
+    data["manifest"]["spec"]["predictor"]["model"]["resources"]["limits"]["nvidia.com/gpu"] = "NUMERIC_TOKEN"
+    path = tmp_path / "invalid-gpu.json"
+    path.write_text(json.dumps(data).replace('"NUMERIC_TOKEN"', token))
+    result = invoke(script, "cases.json", path, data)
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert json.loads(result.stdout)["status"] == "blocked"
+    assert not result.stderr
 
 
 def evidence(script, cases):
