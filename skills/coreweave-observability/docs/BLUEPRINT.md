@@ -103,3 +103,12 @@ kubectl/Write/Edit/Grep; instructions restrict Python use to the packaged helper
 platform operation or new agent grant is added. Prefix declarations are not an
 operating-system sandbox. Tests exercise actual CLI side effects and an isolated
 copied skill; model/runtime/live acceptance remains open in issue #29.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

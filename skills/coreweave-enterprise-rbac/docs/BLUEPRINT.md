@@ -136,3 +136,12 @@ is implemented by this addition. All proposed broader, model/runtime/live and
 release acceptance remains open. The three restricted agents and their tools,
 models and permission boundaries are unchanged; the parent supplies helper
 results rather than granting the access agent command execution.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.
