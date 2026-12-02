@@ -24,7 +24,8 @@ jobs:
         with:
           node-version: "22"
       - name: Python dependencies
-        run: python -m pip install --quiet --only-binary=:all: -r requirements-dev.txt
+        run: >-
+          python -m pip install --quiet --only-binary=:all: -r requirements-dev.txt
       - name: Pinned toolchain (grader, kernel schemas, j-rig, gitleaks)
         run: tools/setup.sh
       - name: Lint
