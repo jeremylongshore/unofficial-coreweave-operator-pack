@@ -7,6 +7,9 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ### Fixed
 
+- Package archives include this changelog, and the release checklist reflects the
+  12 maintained skills after fourteen documented consolidations.
+
 - JSON evidence and cost-plan readers now enforce bounded regular-file input,
   refuse symbolic links and special files, and reject detected concurrent changes.
   Deeply nested malformed input returns a blocked report instead of a traceback.

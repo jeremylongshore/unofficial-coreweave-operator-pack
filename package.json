@@ -6,6 +6,7 @@
   "type": "module",
   "files": [
     "README.md",
+    "CHANGELOG.md",
     ".claude-plugin/",
     "QUALITY.md",
     "offline-results.json",
