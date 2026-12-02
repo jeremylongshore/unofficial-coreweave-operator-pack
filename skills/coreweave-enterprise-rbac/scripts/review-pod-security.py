@@ -11,7 +11,7 @@ import sys
 
 sys.dont_write_bytecode = True
 
-from review_common import Report, instant, pairs  # noqa: E402
+from review_common import Report, instant, pairs, read_input  # noqa: E402
 
 
 def mapping(value):
@@ -217,12 +217,7 @@ def main():
     args = parser.parse_args()
     report = Report()
     try:
-        if not args.input.is_file() or args.input.stat().st_size > 4_000_000:
-            raise ValueError("input too large")
-        with args.input.open("rb") as source:
-            raw = source.read(4_000_001)
-        if len(raw) > 4_000_000:
-            raise ValueError("input grew beyond bound")
+        raw = read_input(args.input)
         data = mapping(
             json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant, parse_float=finite_float)
         )

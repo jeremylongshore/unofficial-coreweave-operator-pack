@@ -8,7 +8,7 @@ import json
 import math
 from pathlib import Path
 
-from review_common import Report, instant, pairs
+from review_common import Report, instant, pairs, read_input
 
 IDENTITY = ("uuid", "namespace", "pod", "pod_uid", "container", "job", "instance")
 UNITS = {"percent", "ratio", "bytes", "MiB", "celsius", "watts", "seconds"}
@@ -381,10 +381,7 @@ def main():
     parser.add_argument("--as-of", help="Historical fixture replay only; defaults to current UTC")
     args = parser.parse_args()
     try:
-        with args.input.open("rb") as source:
-            raw = source.read(4_000_001)
-        if len(raw) > 4_000_000:
-            raise ValueError("input too large")
+        raw = read_input(args.input)
         data = obj(json.loads(raw, object_pairs_hook=pairs, parse_constant=nonfinite, parse_float=finite_float))
         if data.get("schema") != "coreweave-evidence/v1":
             raise ValueError("unsupported schema")

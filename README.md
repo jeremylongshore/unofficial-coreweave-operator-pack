@@ -19,6 +19,11 @@ they never authenticate to CoreWeave, create resources or execute commands from 
 A healthy-looking Pod is not proof of GPU activity; usage is not an invoice; an Xid
 code alone does not authorize hardware recovery. Missing evidence remains unknown.
 
+JSON evidence reviewers accept regular local files up to 4,000,000 bytes; cost
+plans and confirmation receipts are limited to 2,000,000 bytes. The input file
+itself cannot be a symbolic link or special file. Detected changes during a read
+block the review. These checks do not authenticate a snapshot or sandbox the host.
+
 The three original diagnostic helpers remain available for raw logs and cost rows.
 Nine reviewed workflows cover inference, DDP training, access, CI, incidents,
 Terraform plans, CAIOS transfers, workload/GPU health and GPU telemetry coverage. Access has identity,
