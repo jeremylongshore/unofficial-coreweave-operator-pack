@@ -5,6 +5,12 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ## Unreleased
 
+### Security
+
+- Pin the Python development installer to pip 26.2, covering the known
+  advisories in the previous local pip 24.0 environment. Local setup and CI
+  require wheels for the pinned development dependencies.
+
 ### Fixed
 
 - Package archives include this changelog, and the release checklist reflects the

@@ -15,7 +15,7 @@ currently rejects other platforms.
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python -m pip install --only-binary=:all: -r requirements-dev.txt
 tools/setup.sh
 ruff check .
 ruff format --check .
