@@ -39,7 +39,7 @@ Run from the repository root in the supported Linux/Python/Node environment:
 
 ```bash
 set -e
-.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pip install --only-binary=:all: -r requirements-dev.txt
 tools/setup.sh
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
