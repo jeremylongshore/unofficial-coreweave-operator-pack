@@ -10,6 +10,48 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Supported Linux resource-bound regression")
+@pytest.mark.parametrize("oversized", [False, True], ids=["complete-ranks", "huge-declared-world"])
+def test_training_rank_validation_is_bounded_by_supplied_inventory(oversized, tmp_path):
+    skill = SKILLS / "coreweave-core-workflow-b"
+    data = json.loads((skill / "tests/fixtures/example.json").read_text())
+    if oversized:
+        data["world_size"] = 1_000_000_000
+    path = tmp_path / "training.json"
+    path.write_text(json.dumps(data))
+    # Bound only this owned child, so the regression cannot exhaust the host.
+    bootstrap = (
+        "import os,resource,runpy,sys; "
+        "resource.setrlimit(resource.RLIMIT_AS,(67108864,67108864)); "
+        "script=sys.argv[1]; sys.path.insert(0,os.path.dirname(script)); "
+        'sys.argv=sys.argv[1:]; runpy.run_path(script,run_name="__main__")'
+    )
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            bootstrap,
+            str(skill / "scripts/review-training.py"),
+            "--input",
+            str(path),
+            "--as-of",
+            "2026-11-05T12:01:00Z",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=5,
+        env={"PATH": os.defpath, "PYTHONDONTWRITEBYTECODE": "1"},
+    )
+    assert result.returncode == (2 if oversized else 0), result.stdout + result.stderr
+    report = json.loads(result.stdout)
+    assert report["status"] == ("blocked" if oversized else "reviewed")
+    if oversized:
+        assert "rank-set" in {finding["code"] for finding in report["findings"]}
+    assert not result.stderr
+
+
 HELPERS = {
     "core-workflow-a": "review-inference.py",
     "core-workflow-b": "review-training.py",
