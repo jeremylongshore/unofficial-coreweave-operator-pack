@@ -5,7 +5,7 @@ description: Review supplied CoreWeave GPU telemetry for missing or stale sample
   cost from dashboards. Trigger with coreweave telemetry gaps, stale GPU metrics, empty Prometheus GPU
   result, or coreweave observability evidence.
 allowed-tools: Read, Bash(python3:*)
-version: 1.15.0
+version: 2.0.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
