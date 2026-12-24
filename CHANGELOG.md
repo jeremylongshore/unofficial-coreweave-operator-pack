@@ -5,6 +5,14 @@ and plugin display versions are separate; this log does not declare an npm relea
 
 ## Unreleased
 
+### Changed
+
+- Plugin display version 2.0.0. The pack now has 12 maintained skills instead of
+  26, which is a breaking change for anyone who used a merged skill by name;
+  [the portfolio record](docs/PORTFOLIO.md) gives the replacement for each one.
+  The package version stays 1.0.7. No npm release was made, no behavioral
+  evaluation was run, and nothing was tested on a live CoreWeave account.
+
 ### Security
 
 - Pin the Python development installer to pip 26.2, covering the known

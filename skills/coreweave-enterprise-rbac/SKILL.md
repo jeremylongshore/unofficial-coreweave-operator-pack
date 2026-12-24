@@ -5,7 +5,7 @@ description: 'Review CoreWeave identity, credential and RBAC evidence before GPU
   denied reads or privilege paths. Trigger with "coreweave auth", "coreweave
   kubeconfig", "coreweave rbac", "coreweave security", "coreweave permissions" or "coreweave team access".'
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(python3:*), Grep
-version: 1.15.0
+version: 2.0.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

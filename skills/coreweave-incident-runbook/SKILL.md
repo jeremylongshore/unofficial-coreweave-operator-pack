@@ -2,7 +2,7 @@
 name: coreweave-incident-runbook
 description: 'Review CoreWeave GPU workload incidents, Pod failure signals, recovery evidence and scoped support packets. Use when an inference service is down, a GPU workload is Pending, OOMKilled and CUDA OOM need separating, or an incident needs escalation. Trigger with coreweave incident, coreweave outage, coreweave pod triage, or coreweave support evidence.'
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(python3:*), Grep
-version: 1.15.0
+version: 2.0.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

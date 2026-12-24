@@ -8,7 +8,7 @@ description: |
   "GPU cost leak", "GPU usage and cost review", "coreweave pricing review",
   or "review CoreWeave budget".
 allowed-tools: Read, Write, Edit, Glob, Bash(curl:*), Bash(jq:*), Bash(kubectl get:*), Bash(python3:*)
-version: 1.15.0
+version: 2.0.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code
